@@ -6,6 +6,8 @@ Route::get('/', function () {
     return view('frontend.home');
 });
 
-Route::get('/admin',function(){
+Route::get('/admin-home',function(){
     return view('admin.home');
 });
+
+
