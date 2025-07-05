@@ -160,12 +160,12 @@
                     <td>{{ $photo->created_at->format('Y-m-d') }}</td>
                     <td>
                         <div class="d-flex gap-2">
-                            <a href="}" class="btn btn-warning btn-sm">
+                            <a href="{{route('photos.edit',$photo->id)}}" class="btn btn-warning btn-sm">
                                 <i class="fas fa-edit"></i> Edit
                             </a>
-                            <form action="" method="POST">
+                            <form action="{{route('photos.delete',$photo->id)}}" method="POST">
                                 @csrf
-                                @method('DELETE')
+                                @method('POST')
                                 <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this photo?')">
                                     <i class="fas fa-trash"></i> Delete
                                 </button>

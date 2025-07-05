@@ -115,7 +115,7 @@
                         <div class="collapse-divider"></div>
                         <h6 class="collapse-header">Other Pages:</h6>
                         <a class="collapse-item" href="{{url('/admin-home/photo-gallery')}}">Photo gallery page</a>
-                        <a class="collapse-item" href="blank.html">Blank Page</a>
+                        <a class="collapse-item" href="{{url('/admin-home/video-gallery')}}">Video Gallery Page</a>
                     </div>
                 </div>
             </li>

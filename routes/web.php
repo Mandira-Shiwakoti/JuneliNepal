@@ -14,14 +14,22 @@ Route::get('/admin-home',function(){
     return view('admin.home');
 });
 
-Route::get('/admin-home/photo-gallery',[PhotoController::class,'index']);
+Route::get('/admin-home/photo-gallery',[PhotoController::class,'index'])->name('photos.index');
 
-Route::prefix('admin-home/photo-gallery')->group(function () {
+Route::prefix('/admin-home/photo-gallery')->group(function () {
     Route::get('/photo-add', [PhotoController::class, 'add'])->name('photos.add');
     Route::post('/photo-add', [PhotoController::class, 'store'])->name('photos.store');
+
+    Route::get('/photo-edit/{id}',[PhotoController::class,'edit'])->name('photos.edit');
+    Route::post('/photo-update/{photo}',[PhotoController::class,'update'])->name('photos.update');
+
+    Route::post('/photo-delete/{photo}',[PhotoController::class,'delete'])->name('photos.delete');
+    
     
     // Add other photo-related routes here
 });
+
+Route::get('/admin-home/video-gallery',[VideoController::class,'index']);
 
 
 
