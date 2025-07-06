@@ -18,6 +18,7 @@ return new class extends Migration
             $table->string('path');
             $table->string('thumbnail')->nullable();
             $table->integer('duration')->default(0);
+            
             $table->timestamps();
         });
     }
@@ -25,8 +26,10 @@ return new class extends Migration
     /**
      * Reverse the migrations.
      */
-    public function down(): void
-    {
-        Schema::dropIfExists('videos');
-    }
+   public function down()
+{
+    Schema::table('videos', function (Blueprint $table) {
+        
+    });
+}
 };

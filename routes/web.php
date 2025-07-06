@@ -29,11 +29,12 @@ Route::prefix('/admin-home/photo-gallery')->group(function () {
     // Add other photo-related routes here
 });
 
-Route::get('/admin-home/video-gallery',[VideoController::class,'index'])->name('videos.add');
+Route::get('/admin-home/video-gallery',[VideoController::class,'index'])->name('videos.index');
 
 
 Route::prefix('/admin-home/video-gallery')->group(function () {
     Route::get('/video-add', [VideoController::class, 'add'])->name('video.add');
+    Route::post('/video-add',[VideoController::class,'store'])->name('videos.store');
 });
 
 

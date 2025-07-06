@@ -61,7 +61,7 @@
         <div class="card shadow mb-4">
             <div class="card-header py-3 d-flex justify-content-between align-items-center">
                 <h6 class="m-0 font-weight-bold text-primary">Video Gallery</h6>
-                <a href="{{route(video.add)}}" class="btn btn-primary btn-sm">
+                <a href="{{route('videos.index')}}" class="btn btn-primary btn-sm">
                     <i class="fas fa-plus"></i> Add Video
                 </a>
             </div>
@@ -102,10 +102,10 @@
                                 <td>{{ $video->created_at->format('Y-m-d') }}</td>
                                 <td>
                                     <div class="d-flex gap-2">
-                                        <a href="{{route('videos.edit',$video->id)}}" class="btn btn-warning btn-sm">
+                                        <a href="{{route('videos.edit')}}" class="btn btn-warning btn-sm">
                                             <i class="fas fa-edit"></i> Edit
                                         </a>
-                                        <form action="{{route('videos.delete',$video->id)}}" method="POST">
+                                        <form action="" method="POST">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this video?')">
