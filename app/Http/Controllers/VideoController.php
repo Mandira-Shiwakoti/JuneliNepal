@@ -12,4 +12,7 @@ class VideoController extends Controller
         $videos=Video::latest()->get();
         return view('admin.videoGallery',compact('videos'));
     }
+    public function add(){
+        return view('admin.addVideo');
+    }
 }
