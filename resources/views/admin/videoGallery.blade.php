@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Video Management</title>
+    <!-- Fonts & CSS -->
+    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
+    <link href="{{ asset('admin/css/sb-admin-2.min.css') }}" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="d-flex" style="min-height: 100vh;">
+    <!-- Sidebar -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+        <!-- Sidebar Brand -->
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+            <div class="sidebar-brand-icon rotate-n-15">
+                <i class="fas fa-laugh-wink"></i>
+            </div>
+            <div class="sidebar-brand-text mx-3">SB Admin <sup>2</sup></div>
+        </a>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider my-0">
+
+        <!-- Dashboard -->
+        <li class="nav-item active">
+            <a class="nav-link" href="index.html">
+                <i class="fas fa-fw fa-tachometer-alt"></i>
+                <span>Dashboard</span></a>
+        </li>
+
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Media</div>
+
+        <!-- Media Links -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{url('/photo-gallery')}}">
+                <i class="fas fa-fw fa-image"></i>
+                <span>Photo Gallery</span>
+            </a>
+        </li>
+        <li class="nav-item active">
+            <a class="nav-link" href="{{url('/video-gallery')}}">
+                <i class="fas fa-fw fa-video"></i>
+                <span>Video Gallery</span>
+            </a>
+        </li>
+
+        <!-- Other sidebar items remain the same -->
+        <!-- ... -->
+    </ul>
+
+    <!-- Main Content Area -->
+    <div class="container-fluid p-4" style="flex: 1;">
+        <h3 class="mb-4">Video Management</h3>
+
+        <!-- Video Gallery Table -->
+        <div class="card shadow mb-4">
+            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                <h6 class="m-0 font-weight-bold text-primary">Video Gallery</h6>
+                <a href="{{route(video.add)}}" class="btn btn-primary btn-sm">
+                    <i class="fas fa-plus"></i> Add Video
+                </a>
+            </div>
+            <div class="card-body">
+                @if(session('success'))
+                    <div class="alert alert-success alert-dismissible fade show mb-4">
+                        {{ session('success') }}
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                @endif
+                
+                <div class="table-responsive">
+                    <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                        <thead>
+                            <tr>
+                                <th>Video</th>
+                                <th>Title</th>
+                                <th>Duration</th>
+                                <th>Uploaded</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse($videos as $video)
+                            <tr>
+                                <td>
+                                    <div class="video-thumbnail" style="width: 200px;">
+                                        <video width="100%" height="auto" controls poster="{{ asset('storage/' . $video->thumbnail) }}">
+                                            <source src="{{ asset('storage/' . $video->path) }}" type="video/mp4">
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                </td>
+                                <td>{{ $video->title }}</td>
+                                <td>{{ gmdate("i:s", $video->duration) }}</td>
+                                <td>{{ $video->created_at->format('Y-m-d') }}</td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a href="{{route('videos.edit',$video->id)}}" class="btn btn-warning btn-sm">
+                                            <i class="fas fa-edit"></i> Edit
+                                        </a>
+                                        <form action="{{route('videos.delete',$video->id)}}" method="POST">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this video?')">
+                                                <i class="fas fa-trash"></i> Delete
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                            @empty
+                            <tr>
+                                <td colspan="5" class="text-center py-4">
+                                    <h5>No videos found</h5>
+                                    
+                                </td>
+                            </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ asset('admin/js/sb-admin-2.min.js') }}"></script>
+<script src="vendor/jquery/jquery.min.js"></script>
+
+</body>
+</html>

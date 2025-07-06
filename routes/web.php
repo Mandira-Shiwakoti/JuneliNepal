@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PhotoController;
-use App\Http\Controllers\AuthenticatedSessionController; // Add this import
+use App\Http\Controllers\VideoController;
 
 
 Route::get('/', function () {
@@ -29,7 +29,7 @@ Route::prefix('/admin-home/photo-gallery')->group(function () {
     // Add other photo-related routes here
 });
 
-Route::get('/admin-home/video-gallery',[VideoController::class,'index']);
+Route::get('/admin-home/video-gallery',[VideoController::class,'index'])->name('videos.add');
 
 
 
