@@ -40,4 +40,64 @@ class VideoController extends Controller
         return redirect()->route('videos.index')
                          ->with('success', 'Video added successfully!');
     }
+
+    public function edit($id){
+         $video=Video::find($id);
+         return view('admin.edit',compact('video'));
+    }
+
+
+    public function update(Request $request, $id)
+{
+    // Validate the request
+    $validatedData = $request->validate([
+        'title' => 'required|string|max:255',
+        'description' => 'nullable|string',
+        'youtube_url' => 'required|url',
+    ]);
+
+    try {
+        // Find the video
+        $video = Video::findOrFail($id);
+        
+        // Update the video
+        $video->update([
+            'title' => $validatedData['title'],
+            'description' => $validatedData['description'],
+            'youtube_url' => $validatedData['youtube_url'],
+        ]);
+
+        // Redirect with success message
+        return redirect()->to('/admin-home/video-gallery')
+                       ->with('success', 'Video updated successfully!');
+        
+    } catch (\Exception $e) {
+        // Log the error
+        \Log::error('Error updating video: ' . $e->getMessage());
+        
+        // Redirect back with error message
+        return back()->withInput()
+                   ->with('error', 'Error updating video. Please try again.');
+    }
+}
+
+
+public function delete($id){
+    $video=Video::find($id);
+    try{
+    $video->delete();
+    
+    return redirect()
+    ->to('admin-home/video-gallery')
+    ->with('success','Video deleted successfully');
+    }
+    catch(\Exception $e){
+        \Log::error('Error deleting video:' .$e->getMessage());
+        return back()
+        ->with('error','Failed to delete video.pLease Try again');
+    }
+}
+
+
+
 }

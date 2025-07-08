@@ -89,25 +89,33 @@
                         <tbody>
                             @forelse($videos as $video)
                             <tr>
-                                <td>
+                                <!-- <td>
                                     <div class="video-thumbnail" style="width: 200px;">
                                         <video width="100%" height="auto" controls poster="{{ asset('storage/' . $video->thumbnail) }}">
                                             <source src="{{ asset('storage/' . $video->path) }}" type="video/mp4">
                                             Your browser does not support the video tag.
                                         </video>
                                     </div>
-                                </td>
+                                </td> -->
+                                                            <td>
+             <div class="embed-responsive embed-responsive-16by9" style="width: 200px;">
+        <iframe class="embed-responsive-item" 
+                src="{{ $video->embed_url }}" 
+                allowfullscreen></iframe>
+    </div>
+      </td>
+    
                                 <td>{{ $video->title }}</td>
                                 <td>{{ gmdate("i:s", $video->duration) }}</td>
                                 <td>{{ $video->created_at->format('Y-m-d') }}</td>
                                 <td>
                                     <div class="d-flex gap-2">
-                                        <a href="{{route('videos.edit')}}" class="btn btn-warning btn-sm">
+                                        <a href="{{route('videos.edit',$video->id)}}" class="btn btn-warning btn-sm">
                                             <i class="fas fa-edit"></i> Edit
                                         </a>
-                                        <form action="" method="POST">
+                                        <form action="{{route('videos.delete',$video->id)}}" method="POST">
                                             @csrf
-                                            @method('DELETE')
+                                            @method('POST')
                                             <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Are you sure you want to delete this video?')">
                                                 <i class="fas fa-trash"></i> Delete
                                             </button>
