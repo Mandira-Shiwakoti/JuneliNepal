@@ -37,7 +37,7 @@ class VideoController extends Controller
             // Duration would need to be fetched via YouTube API in a real application
         ]);
 
-        return redirect()->route('videos.index')
+        return redirect()->to('/admin-home/video-gallery')
                          ->with('success', 'Video added successfully!');
     }
 

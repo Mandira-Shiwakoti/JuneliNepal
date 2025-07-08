@@ -33,7 +33,7 @@ Route::get('/admin-home/video-gallery',[VideoController::class,'index'])->name('
 
 
 Route::prefix('/admin-home/video-gallery')->group(function () {
-    Route::get('/video-add', [VideoController::class, 'add'])->name('video.add');
+    Route::get('/video-add', [VideoController::class, 'add'])->name('videos.index');
     Route::post('/video-add',[VideoController::class,'store'])->name('videos.store');
     Route::get('/video-edit/{id}',[VideoController::class,'edit'])->name('videos.edit');
     Route::post('/video-edit/{id}',[VideoController::class,'update'])->name('videos.update');
