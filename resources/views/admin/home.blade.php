@@ -115,17 +115,9 @@
                         <a class="collapse-item" href="{{url('/admin-home/photo-gallery')}}">Photo Gallery</a>
                         <a class="collapse-item" href="{{url('/admin-home/video-gallery')}}">Video Gallery</a>
                         <div class="collapse-divider"></div>
-                        
                         <h6 class="collapse-header">Website Pages:</h6>
                         <a class="collapse-item" href="{{url('/admin-home/welcome')}}">Welcome Page</a>
                         <a class="collapse-item" href="{{url('/admin-home/aboutus')}}">About Us Page</a>
-                        <div class="collapse-divider"></div>
-                        <h6 class="collapse-header">Other Pages:</h6>
-                        <a class="collapse-item" href="{{url('/admin-home/settings')}}">Settings</a>
-                        <a class="collapse-item" href="{{url('/admin-home/profile')}}">User Profile</a>
-                        <a class="collapse-item" href="{{url('/admin-home/notifications')}}">Notifications</a>
-                        <a class="collapse-item" href="{{url('/admin-home/faq')}}">FAQ</a>
-                        <a class="collapse-item" href="{{url('/admin-home/contact')}}">Contact Messages</a>
                     </div>
                 </div>
             </li>
@@ -142,6 +134,22 @@
                 <a class="nav-link" href="tables.html">
                     <i class="fas fa-fw fa-table"></i>
                     <span>Tables</span></a>
+            </li>
+
+            <!-- Settings Dropdown Menu -->
+            <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseSettings"
+                    aria-expanded="true" aria-controls="collapseSettings">
+                    <i class="fas fa-fw fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <div id="collapseSettings" class="collapse" aria-labelledby="headingSettings" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Settings Options:</h6>
+                        <a class="collapse-item" href="{{url('/admin-home/settings/user-settings')}}">User Settings</a>
+                        <a class="collapse-item" href="{{url('/admin-home/settings/sample')}}">Sample</a>
+                    </div>
+                </div>
             </li>
 
             <!-- Divider -->

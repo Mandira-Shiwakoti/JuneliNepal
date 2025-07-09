@@ -43,6 +43,8 @@ Route::prefix('/admin-home/video-gallery')->group(function () {
 Route::get('/admin-home/aboutus',[AdminController::class,'about']);
 Route::get('/admin-home/welcome',[AdminController::class,'welcome']);
 
+Route::get('/admin-home/settings/user-settings',[AdminController::class,'useradd']);
+
 
 
 
