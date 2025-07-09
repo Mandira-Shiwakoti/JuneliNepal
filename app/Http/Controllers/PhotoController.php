@@ -39,7 +39,7 @@ class PhotoController extends Controller
             ]);
         }
 
-        return redirect()->back()
+        return redirect()->to('/admin-home/photo-gallery')
             ->with('success', 'Photo added successfully!');
     }
 
@@ -76,7 +76,7 @@ class PhotoController extends Controller
 
     $photo->update($validated);
 
-    return redirect()->route('photos.index')->with('success', 'Photo updated successfully!');
+    return redirect()->to('/admin-home/photo-gallery')->with('success', 'Photo updated successfully!');
 }
 
 public function delete($id){
@@ -97,7 +97,7 @@ public function delete($id){
                ->with('success', 'Photo and all its data deleted successfully');
 
     } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
-        return redirect()->route('photos.index')
+        return redirect()->to('/admin-home/photo-gallery')
                ->with('error', 'Photo not found');
                
     } catch (\Exception $e) {

@@ -17,29 +17,35 @@ class VideoController extends Controller
     }
 
 
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'youtube_url' => 'required|url',
-        ]);
+  public function store(Request $request)
+{
+    $validated = $request->validate([
+        'embed_url' => 'required|url',
+        'upload_date' => 'required|date',
+    ]);
 
-        // Extract YouTube ID for thumbnail generation
-        $videoId = (new Video())->extractYouTubeId($validated['youtube_url']);
+    // Extract YouTube ID from embed URL
+    $videoId = $this->extractYouTubeId($validated['embed_url']);
 
-        $video = Video::create([
-            'title' => $validated['title'],
-            'description' => $validated['description'],
-            'path' => $validated['youtube_url'],
-            'thumbnail' => $videoId ? "https://img.youtube.com/vi/{$videoId}/0.jpg" : null,
-            'duration'=>0,
-            // Duration would need to be fetched via YouTube API in a real application
-        ]);
+    $video = Video::create([
+        'embed_url' => $validated['embed_url'],
+        'thumbnail' => $videoId ? "https://img.youtube.com/vi/{$videoId}/0.jpg" : null,
+        'created_at' => $validated['upload_date'],
+        'updated_at' => now(),
+        'title_nepali' => $request->input('title_nepali', 'वीडियो'), // Default Nepali title
+    ]);
 
-        return redirect()->to('/admin-home/video-gallery')
-                         ->with('success', 'Video added successfully!');
-    }
+    return redirect()->to('/admin-home/video-gallery')
+                     ->with('success', 'Video added successfully!');
+}
+
+// Helper function to extract YouTube ID
+private function extractYouTubeId($url)
+{
+    $pattern = '/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/';
+    preg_match($pattern, $url, $matches);
+    return isset($matches[2]) && strlen($matches[2]) === 11 ? $matches[2] : null;
+}
 
     public function edit($id){
          $video=Video::find($id);
@@ -47,39 +53,30 @@ class VideoController extends Controller
     }
 
 
-    public function update(Request $request, $id)
+ public function update(Request $request, $id)
 {
     // Validate the request
-    $validatedData = $request->validate([
-        'title' => 'required|string|max:255',
-        'description' => 'nullable|string',
+    $validated = $request->validate([
         'youtube_url' => 'required|url',
     ]);
 
-    try {
-        // Find the video
-        $video = Video::findOrFail($id);
-        
-        // Update the video
-        $video->update([
-            'title' => $validatedData['title'],
-            'description' => $validatedData['description'],
-            'youtube_url' => $validatedData['youtube_url'],
-        ]);
+    // Find the video to update
+    $video = Video::findOrFail($id);
 
-        // Redirect with success message
-        return redirect()->to('/admin-home/video-gallery')
-                       ->with('success', 'Video updated successfully!');
-        
-    } catch (\Exception $e) {
-        // Log the error
-        \Log::error('Error updating video: ' . $e->getMessage());
-        
-        // Redirect back with error message
-        return back()->withInput()
-                   ->with('error', 'Error updating video. Please try again.');
-    }
+    // Extract YouTube ID for thumbnail generation
+    $videoId = $this->extractYouTubeId($validated['youtube_url']);
+
+    // Update the video
+    $video->update([
+        'youtube_url' => $validated['youtube_url'],
+        'thumbnail' => $videoId ? "https://img.youtube.com/vi/{$videoId}/0.jpg" : null,
+    ]);
+
+    return redirect()->to('/admin-home/video-gallery')
+                     ->with('success', 'Video updated successfully!');
 }
+
+// Helper function to extract YouTube ID
 
 
 public function delete($id){

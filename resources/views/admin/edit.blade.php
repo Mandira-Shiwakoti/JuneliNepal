@@ -103,17 +103,11 @@
                     <div class="card-body">
                         <form action="{{route('videos.update', $video->id)}}" method="POST">
                             @csrf
-                            @method('PUT')
+                          
                             
-                            <div class="mb-3">
-                                <label for="title" class="form-label">Title</label>
-                                <input type="text" class="form-control" id="title" name="title" value="{{ $video->title }}" required>
-                            </div>
                             
-                            <div class="mb-3">
-                                <label for="description" class="form-label">Description</label>
-                                <textarea class="form-control" id="description" name="description" rows="3">{{ $video->description }}</textarea>
-                            </div>
+                            
+                           
                             
                             <div class="mb-3">
                                 <label for="youtube_url" class="form-label">YouTube URL</label>
@@ -178,7 +172,7 @@
                                 <button type="submit" class="btn btn-primary">
                                     <i class="fas fa-save"></i> Update Video
                                 </button>
-                                <a href="{{ route('videos.index') }}" class="btn btn-secondary">
+                                <a href="{{ url('/admin-home/video-gallery') }}" class="btn btn-secondary">
                                     <i class="fas fa-arrow-left"></i> Cancel
                                 </a>
                             </div>

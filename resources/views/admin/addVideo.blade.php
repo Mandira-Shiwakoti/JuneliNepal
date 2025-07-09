@@ -10,6 +10,8 @@
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
     <!-- SB Admin 2 CSS -->
     <link href="{{ asset('admin/css/sb-admin-2.min.css') }}" rel="stylesheet">
+    <!-- Bootstrap Datepicker CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css">
     <!-- Custom styles -->
     <style>
         body {
@@ -27,15 +29,13 @@
             max-width: 800px;
             margin: 0 auto;
         }
-        .video-preview {
-            max-width: 100%;
-            margin-top: 10px;
-        }
         .video-container {
             position: relative;
             padding-bottom: 56.25%; /* 16:9 aspect ratio */
             height: 0;
             overflow: hidden;
+            margin-top: 15px;
+            border-radius: 4px;
         }
         .video-container iframe {
             position: absolute;
@@ -43,6 +43,10 @@
             left: 0;
             width: 100%;
             height: 100%;
+            border: none;
+        }
+        .datepicker {
+            z-index: 9999 !important;
         }
     </style>
 </head>
@@ -56,194 +60,158 @@
         </button>
     </div>
 @endif
-    <div id="wrapper">
-        <!-- Sidebar -->
-        <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
-            <!-- Sidebar Brand -->
-            <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
-                <div class="sidebar-brand-icon rotate-n-15">
-                    <i class="fas fa-laugh-wink"></i>
-                </div>
-                <div class="sidebar-brand-text mx-3">SB Admin <sup>2</sup></div>
+
+<div id="wrapper">
+    <!-- Sidebar -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+        <!-- Sidebar Brand -->
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
+            <div class="sidebar-brand-icon rotate-n-15">
+                <i class="fas fa-laugh-wink"></i>
+            </div>
+            <div class="sidebar-brand-text mx-3">SB Admin <sup>2</sup></div>
+        </a>
+
+        <!-- Divider -->
+        <hr class="sidebar-divider my-0">
+
+        <!-- Dashboard -->
+        <li class="nav-item active">
+            <a class="nav-link" href="index.html">
+                <i class="fas fa-fw fa-tachometer-alt"></i>
+                <span>Dashboard</span></a>
+        </li>
+
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Media</div>
+
+        <!-- Media Links -->
+        <li class="nav-item">
+            <a class="nav-link" href="{{url('/photo-gallery')}}">
+                <i class="fas fa-fw fa-image"></i>
+                <span>Photo Gallery</span>
             </a>
+        </li>
+        <li class="nav-item active">
+            <a class="nav-link" href="{{url('/video-gallery')}}">
+                <i class="fas fa-fw fa-video"></i>
+                <span>Video Gallery</span>
+            </a>
+        </li>
 
-            <!-- Divider -->
-            <hr class="sidebar-divider my-0">
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Administration</div>
 
-            <!-- Dashboard -->
-            <li class="nav-item active">
-                <a class="nav-link" href="index.html">
-                    <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Dashboard</span></a>
-            </li>
+        <!-- Settings -->
+        <li class="nav-item">
+            <a class="nav-link" href="#">
+                <i class="fas fa-fw fa-cog"></i>
+                <span>Settings</span>
+            </a>
+        </li>
+    </ul>
 
-            <hr class="sidebar-divider">
-            <div class="sidebar-heading">Interface</div>
-
-            <!-- Components -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo">
-                    <i class="fas fa-fw fa-cog"></i>
-                    <span>Components</span>
-                </a>
-                <div id="collapseTwo" class="collapse">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Custom Components:</h6>
-                        <a class="collapse-item" href="buttons.html">Buttons</a>
-                        <a class="collapse-item" href="cards.html">Cards</a>
-                    </div>
+    <!-- Content Wrapper -->
+    <div id="content-wrapper" class="d-flex flex-column">
+        <!-- Main Content -->
+        <div id="content">
+            <!-- Begin Page Content -->
+            <div class="container-fluid">
+                <!-- Page Heading -->
+                <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                    <h1 class="h3 mb-0 text-gray-800">Add New Video</h1>
                 </div>
-            </li>
 
-            <!-- Utilities -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities">
-                    <i class="fas fa-fw fa-wrench"></i>
-                    <span>Utilities</span>
-                </a>
-                <div id="collapseUtilities" class="collapse">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Custom Utilities:</h6>
-                        <a class="collapse-item" href="utilities-color.html">Colors</a>
-                        <a class="collapse-item" href="utilities-border.html">Borders</a>
-                        <a class="collapse-item" href="utilities-animation.html">Animations</a>
-                        <a class="collapse-item" href="utilities-other.html">Other</a>
+                <!-- Form Container -->
+                <div class="card shadow mb-4 form-container">
+                    <div class="card-header py-3">
+                        <h6 class="m-0 font-weight-bold text-primary">Video Details</h6>
                     </div>
-                </div>
-            </li>
-
-            <hr class="sidebar-divider">
-            <div class="sidebar-heading">Addons</div>
-
-            <!-- Pages -->
-            <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages">
-                    <i class="fas fa-fw fa-folder"></i>
-                    <span>Pages</span>
-                </a>
-                <div id="collapsePages" class="collapse">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Login Screens:</h6>
-                        <a class="collapse-item" href="login.html">Login</a>
-                        <a class="collapse-item" href="register.html">Register</a>
-                        <a class="collapse-item" href="forgot-password.html">Forgot Password</a>
-                        <div class="collapse-divider"></div>
-                        <h6 class="collapse-header">Other Pages:</h6>
-                        <a class="collapse-item" href="{{url('/video-gallery')}}">Video gallery page</a>
-                        <a class="collapse-item" href="blank.html">Blank Page</a>
-                    </div>
-                </div>
-            </li>
-
-            <!-- Charts & Tables -->
-            <li class="nav-item">
-                <a class="nav-link" href="charts.html">
-                    <i class="fas fa-fw fa-chart-area"></i>
-                    <span>Charts</span></a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" href="tables.html">
-                    <i class="fas fa-fw fa-table"></i>
-                    <span>Tables</span></a>
-            </li>
-
-            <!-- Sidebar Footer -->
-            <hr class="sidebar-divider d-none d-md-block">
-            <div class="text-center d-none d-md-inline">
-                <button class="rounded-circle border-0" id="sidebarToggle"></button>
-            </div>
-            <div class="sidebar-card d-none d-lg-flex">
-                <img class="sidebar-card-illustration mb-2" src="{{asset('admin/img/undraw_rocket.svg')}}" alt="...">
-                <p class="text-center mb-2"><strong>SB Admin Pro</strong> is packed with premium features!</p>
-                <a class="btn btn-success btn-sm" href="https://startbootstrap.com/theme/sb-admin-pro">Upgrade to Pro!</a>
-            </div>
-        </ul>
-
-        <!-- Content Wrapper -->
-        <div id="content-wrapper" class="d-flex flex-column">
-            <!-- Main Content -->
-            <div id="content">
-                <!-- Begin Page Content -->
-                <div class="container-fluid">
-                    <!-- Page Heading -->
-                    <div class="d-sm-flex align-items-center justify-content-between mb-4">
-                        <h1 class="h3 mb-0 text-gray-800">Add New Video</h1>
-                    </div>
-
-                    <!-- Form Container -->
-                    <div class="card shadow mb-4 form-container">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Video Details</h6>
-                        </div>
-                        <div class="card-body">
-                            <form action="{{route('videos.store')}}" method="POST">
-                                @csrf
-                                <div class="mb-3">
-                                    <label for="title" class="form-label">Title</label>
-                                    <input type="text" class="form-control" id="title" name="title" required>
+                    <div class="card-body">
+                        <form action="{{route('videos.store')}}" method="POST">
+                            @csrf
+                            
+                            <!-- Hidden input for Nepali title -->
+                            <input type="hidden" name="title_nepali" value="वीडियो">
+                            
+                            <div class="mb-3">
+                                <label for="embed_url" class="form-label">YouTube URL</label>
+                                <input type="url" class="form-control" id="embed_url" name="embed_url" 
+                                       placeholder="https://www.youtube.com/watch?v=VIDEO_ID" required>
+                                <small class="form-text text-muted">Enter the YouTube video URL</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="upload_date" class="form-label">Upload Date</label>
+                                <div class="input-group date" id="datepicker">
+                                    <input type="text" class="form-control" id="upload_date" name="upload_date" required>
+                                    <span class="input-group-append">
+                                        <span class="input-group-text bg-light d-block">
+                                            <i class="fa fa-calendar"></i>
+                                        </span>
+                                    </span>
                                 </div>
-                                
-                                <div class="mb-3">
-                                    <label for="description" class="form-label">Description</label>
-                                    <textarea class="form-control" id="description" name="description" rows="3"></textarea>
-                                </div>
-                                
-                                
-                                
-                                <div class="mb-3">
-                                    <label for="youtube_url" class="form-label">YouTube URL</label>
-                                    <input type="url" class="form-control" id="youtube_url" name="youtube_url" placeholder="https://www.youtube.com/watch?v=..." required>
-                                    <small class="form-text text-muted">Enter the full YouTube URL (e.g., https://www.youtube.com/watch?v=VIDEO_ID)</small>
-                                </div>
-                                
-                                <div class="mb-3">
-                                    <div id="videoPreview" class="video-container"></div>
-                                </div>
-                                
-                                <button type="submit" class="btn btn-primary">
-                                    <i class="fas fa-plus"></i> Add Video
-                                </button>
-                            </form>
-                        </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div id="videoPreview" class="video-container"></div>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add Video
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
-    <!-- Bootstrap Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- jQuery -->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <!-- SB Admin 2 JS -->
-    <script src="{{ asset('admin/js/sb-admin-2.min.js') }}"></script>
-    
-    <!-- Video Preview Script -->
-    <script>
-        document.getElementById('youtube_url').addEventListener('input', function(e) {
-            const url = e.target.value;
-            const videoPreview = document.getElementById('videoPreview');
-            
-            if (url) {
-                // Extract video ID from URL
-                const videoId = extractVideoId(url);
-                if (videoId) {
-                    videoPreview.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-                }
-            } else {
-                videoPreview.innerHTML = '';
+<!-- Bootstrap Bundle with Popper -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<!-- jQuery -->
+<script src="vendor/jquery/jquery.min.js"></script>
+<!-- SB Admin 2 JS -->
+<script src="{{ asset('admin/js/sb-admin-2.min.js') }}"></script>
+<!-- Bootstrap Datepicker JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+
+<!-- Video Preview Script -->
+<script>
+    document.getElementById('embed_url').addEventListener('input', function(e) {
+        const url = e.target.value;
+        const videoPreview = document.getElementById('videoPreview');
+        
+        if (url) {
+            // Extract video ID from URL
+            const videoId = extractVideoId(url);
+            if (videoId) {
+                videoPreview.innerHTML = `<iframe src="https://www.youtube.com/embed/${videoId}" frameborder="0" allowfullscreen></iframe>`;
             }
+        } else {
+            videoPreview.innerHTML = '';
+        }
+    });
+    
+    // Function to extract YouTube video ID from URL
+    function extractVideoId(url) {
+        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+        const match = url.match(regExp);
+        return (match && match[2].length === 11) ? match[2] : null;
+    }
+    
+    // Initialize datepicker
+    $(document).ready(function(){
+        $('#datepicker').datepicker({
+            format: 'yyyy-mm-dd',
+            todayHighlight: true,
+            autoclose: true
         });
         
-        // Function to extract YouTube video ID from URL
-        function extractVideoId(url) {
-            const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-            const match = url.match(regExp);
-            return (match && match[2].length === 11) ? match[2] : null;
-        }
-        
         // Set default date to today
-        document.getElementById('date').valueAsDate = new Date();
-    </script>
+        $('#datepicker').datepicker('setDate', new Date());
+    });
+</script>
 </body>
 </html>

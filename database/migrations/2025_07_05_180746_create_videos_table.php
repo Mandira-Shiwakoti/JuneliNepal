@@ -13,23 +13,22 @@ return new class extends Migration
     {
         Schema::create('videos', function (Blueprint $table) {
             $table->id();
-            $table->string('title');
-            $table->text('description')->nullable();
-            $table->string('path');
+            $table->string('embed_url');
             $table->string('thumbnail')->nullable();
-            $table->integer('duration')->default(0);
+            $table->string('title_nepali')->default('वीडियो');
+            $table->timestamps(); // creates created_at and updated_at columns
             
-            $table->timestamps();
+            // Index for better performance
+            $table->index('embed_url');
         });
     }
 
     /**
      * Reverse the migrations.
      */
-   public function down()
-{
-    Schema::table('videos', function (Blueprint $table) {
-        
-    });
-}
+    public function down(): void
+    {
+        Schema::dropIfExists('videos');
+        $table->dropColumn('title_nepali');
+    }
 };

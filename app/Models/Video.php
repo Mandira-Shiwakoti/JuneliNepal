@@ -9,47 +9,73 @@ use Illuminate\Support\Facades\Storage;
 
 class Video extends Model
 {
-
     use HasFactory;
-    protected $fillable=[
-        'title',
-        'description',
-        'path',
+
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'videos';
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'embed_url',
         'thumbnail',
-        'duration',
         
+        'title_nepali'
     ];
-public function getEmbedUrlAttribute()
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array
+     */
+    protected $casts = [
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
+    /**
+     * Get the YouTube video ID from embed URL
+     *
+     * @return string|null
+     */
+    public function getYoutubeIdAttribute()
     {
-        if (str_contains($this->path, 'youtube.com') || str_contains($this->path, 'youtu.be')) {
-            $videoId = $this->extractYouTubeId($this->path);
-            return "https://www.youtube.com/embed/{$videoId}";
+        if (str_contains($this->embed_url, 'youtube.com')) {
+            preg_match(
+                '/^.*(?:youtu.be\/|v\/|e\/|u\/\w+\/|embed\/|v=)([^#\&\?]*).*/',
+                $this->embed_url,
+                $matches
+            );
+            return $matches[1] ?? null;
         }
-        return $this->path;
+        return null;
     }
 
-
-
-    public static function extractYouTubeId($url)
+    /**
+     * Get the proper thumbnail URL
+     *
+     * @return string
+     */
+    public function getThumbnailUrlAttribute()
     {
-        $pattern = '/^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/';
-        preg_match($pattern, $url, $matches);
-        return ($matches && strlen($matches[2]) === 11) ? $matches[2] : null;
-    }
-
-     public function getThumbnailUrlAttribute()
-    {
-        if (str_contains($this->path, 'youtube.com') || str_contains($this->path, 'youtu.be')) {
-            $videoId = $this->extractYouTubeId($this->path);
-            return "https://img.youtube.com/vi/{$videoId}/0.jpg";
+        // If thumbnail is already set, return it
+        if ($this->thumbnail) {
+            return $this->thumbnail;
         }
-        return $this->thumbnail ? asset('storage/' . $this->thumbnail) : null;
-    }
 
-    public function getFormattedDurationAttribute()
-    {
-        $minutes = floor($this->duration / 60);
-        $seconds = $this->duration % 60;
-        return sprintf('%02d:%02d', $minutes, $seconds);
+        // Generate YouTube thumbnail if we have a YouTube URL
+        if ($this->youtube_id) {
+            return "https://img.youtube.com/vi/{$this->youtube_id}/0.jpg";
+        }
+
+        // Fallback to a placeholder
+        return asset('images/video-placeholder.jpg');
     }
 }

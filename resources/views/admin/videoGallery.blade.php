@@ -8,11 +8,58 @@
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
     <link href="{{ asset('admin/css/sb-admin-2.min.css') }}" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        .video-thumbnail-container {
+            position: relative;
+            width: 200px;
+            height: 120px;
+            overflow: hidden;
+            cursor: pointer;
+            border-radius: 4px;
+            margin: 0 auto;
+        }
+        .video-thumbnail {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .video-thumbnail-container:hover .video-thumbnail {
+            transform: scale(1.05);
+        }
+        .play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 2rem;
+            text-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .date-column {
+            width: 150px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .actions-column {
+            width: 200px;
+            text-align: center;
+        }
+        .no-thumbnail-placeholder {
+            width: 100%;
+            height: 100%;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+    </style>
 </head>
 <body>
 
 <div class="d-flex" style="min-height: 100vh;">
-    <!-- Sidebar -->
+    <!-- Sidebar - Unchanged -->
     <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
         <!-- Sidebar Brand -->
         <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
@@ -27,7 +74,7 @@
 
         <!-- Dashboard -->
         <li class="nav-item active">
-            <a class="nav-link" href="index.html">
+            <a class="nav-link" href="{{url('/admin-home')}}">
                 <i class="fas fa-fw fa-tachometer-alt"></i>
                 <span>Dashboard</span></a>
         </li>
@@ -37,20 +84,17 @@
 
         <!-- Media Links -->
         <li class="nav-item">
-            <a class="nav-link" href="{{url('/photo-gallery')}}">
+            <a class="nav-link" href="{{url(''admin-home/photo-gallery)}}">
                 <i class="fas fa-fw fa-image"></i>
                 <span>Photo Gallery</span>
             </a>
         </li>
         <li class="nav-item active">
-            <a class="nav-link" href="{{url('/video-gallery')}}">
+            <a class="nav-link" href="{{url('/admin-home/video-gallery')}}">
                 <i class="fas fa-fw fa-video"></i>
                 <span>Video Gallery</span>
             </a>
         </li>
-
-        <!-- Other sidebar items remain the same -->
-        <!-- ... -->
     </ul>
 
     <!-- Main Content Area -->
@@ -79,37 +123,35 @@
                     <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                         <thead>
                             <tr>
-                                <th>Video</th>
-                                <th>Title</th>
-                                <th>Duration</th>
-                                <th>Uploaded</th>
-                                <th>Actions</th>
+                                <th>Thumbnail</th>
+                                <th class="date-column">Date Added</th>
+                                <th class="actions-column">Actions</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($videos as $video)
                             <tr>
-                                <!-- <td>
-                                    <div class="video-thumbnail" style="width: 200px;">
-                                        <video width="100%" height="auto" controls poster="{{ asset('storage/' . $video->thumbnail) }}">
-                                            <source src="{{ asset('storage/' . $video->path) }}" type="video/mp4">
-                                            Your browser does not support the video tag.
-                                        </video>
-                                    </div>
-                                </td> -->
-                                                            <td>
-             <div class="embed-responsive embed-responsive-16by9" style="width: 200px;">
-        <iframe class="embed-responsive-item" 
-                src="{{ $video->embed_url }}" 
-                allowfullscreen></iframe>
-    </div>
-      </td>
-    
-                                <td>{{ $video->title }}</td>
-                                <td>{{ gmdate("i:s", $video->duration) }}</td>
-                                <td>{{ $video->created_at->format('Y-m-d') }}</td>
                                 <td>
-                                    <div class="d-flex gap-2">
+                                    <div class="video-thumbnail-container" onclick="window.open('{{ $video->embed_url }}', '_blank')">
+                                        @if($video->thumbnail_url)
+                                            <img src="{{ $video->thumbnail_url }}" 
+                                                 alt="Video thumbnail" 
+                                                 class="video-thumbnail">
+                                        @else
+                                            <div class="no-thumbnail-placeholder">
+                                                <i class="fas fa-video fa-2x"></i>
+                                            </div>
+                                        @endif
+                                        <div class="play-icon">
+                                            <i class="fas fa-play"></i>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="date-column">
+                                    {{ $video->created_at->format('M d, Y') }}
+                                </td>
+                                <td class="actions-column">
+                                    <div class="d-flex gap-2 justify-content-center">
                                         <a href="{{route('videos.edit',$video->id)}}" class="btn btn-warning btn-sm">
                                             <i class="fas fa-edit"></i> Edit
                                         </a>
@@ -125,9 +167,8 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="5" class="text-center py-4">
+                                <td colspan="3" class="text-center py-4">
                                     <h5>No videos found</h5>
-                                    
                                 </td>
                             </tr>
                             @endforelse
