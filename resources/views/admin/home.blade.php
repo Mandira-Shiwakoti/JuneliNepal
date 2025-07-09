@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
@@ -19,7 +18,6 @@
 
     <!-- Custom styles for this template-->
     <link href="{{asset('admin/css/sb-admin-2.min.css')}}" rel="stylesheet">
-
 </head>
 
 <body id="page-top">
@@ -113,9 +111,21 @@
                         <a class="collapse-item" href="register.html">Register</a>
                         <a class="collapse-item" href="forgot-password.html">Forgot Password</a>
                         <div class="collapse-divider"></div>
+                        <h6 class="collapse-header">Gallery Pages:</h6>
+                        <a class="collapse-item" href="{{url('/admin-home/photo-gallery')}}">Photo Gallery</a>
+                        <a class="collapse-item" href="{{url('/admin-home/video-gallery')}}">Video Gallery</a>
+                        <div class="collapse-divider"></div>
+                        
+                        <h6 class="collapse-header">Website Pages:</h6>
+                        <a class="collapse-item" href="{{url('/admin-home/welcome')}}">Welcome Page</a>
+                        <a class="collapse-item" href="{{url('/admin-home/aboutus')}}">About Us Page</a>
+                        <div class="collapse-divider"></div>
                         <h6 class="collapse-header">Other Pages:</h6>
-                        <a class="collapse-item" href="{{url('/admin-home/photo-gallery')}}">Photo gallery page</a>
-                        <a class="collapse-item" href="{{url('/admin-home/video-gallery')}}">Video Gallery Page</a>
+                        <a class="collapse-item" href="{{url('/admin-home/settings')}}">Settings</a>
+                        <a class="collapse-item" href="{{url('/admin-home/profile')}}">User Profile</a>
+                        <a class="collapse-item" href="{{url('/admin-home/notifications')}}">Notifications</a>
+                        <a class="collapse-item" href="{{url('/admin-home/faq')}}">FAQ</a>
+                        <a class="collapse-item" href="{{url('/admin-home/contact')}}">Contact Messages</a>
                     </div>
                 </div>
             </li>

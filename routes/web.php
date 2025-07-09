@@ -40,6 +40,9 @@ Route::prefix('/admin-home/video-gallery')->group(function () {
     Route::post('/video-delete/{id}',[VideoController::class,'delete'])->name('videos.delete');
 });
 
+Route::get('/admin-home/aboutus',[AdminController::class,'about']);
+Route::get('/admin-home/welcome',[AdminController::class,'welcome']);
+
 
 
 
