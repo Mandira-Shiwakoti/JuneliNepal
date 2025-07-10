@@ -13,7 +13,7 @@
 
             <!-- Nav Item - Dashboard -->
             <li class="nav-item active">
-                <a class="nav-link" href="index.html">
+                <a class="nav-link" href="/admin-home">
                     <i class="fas fa-fw fa-tachometer-alt"></i>
                     <span>Dashboard</span></a>
             </li>
@@ -88,35 +88,24 @@
                 </div>
             </li>
 
-            <!-- video gallery page -->
-             <li class="nav-item">
-                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVideoGallery"
-                    aria-expanded="true" aria-controls="collapseVideoGallery">
-                    <i class="fas fa-fw fa-folder"></i>
-                    <span>Photo Gallery</span>
-                </a>
-                <div id="collapseVideoGallery" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
-                    <div class="bg-white py-2 collapse-inner rounded">
-                        <h6 class="collapse-header">Category</h6>
-                        <a class="collapse-item" href="/admin-home/photo-gallery">Category 1</a>
-                        <a class="collapse-item" href="/admin-home/photo-gallery">Category 2 </a>
-                        <a class="collapse-item" href="/admin-home/photo-gallery">Category 3</a>
-                        <div class="collapse-divider"></div>
-                        
-                    </div>
-                </div>
-            </li>
-
-            <!-- Nav Item - Charts -->
-            <li class="nav-item">
-                <a class="nav-link" href="charts.html">
+           <li class="nav-item">
+                <a class="nav-link" href="/admin-home/photo-gallery">
                     <i class="fas fa-fw fa-chart-area"></i>
-                    <span>Charts</span></a>
+                    <span>Photo Gallery </span></a>
             </li>
+            
+
+            <!-- video gallery page -->
             <li class="nav-item">
                 <a class="nav-link" href="/admin-home/video-gallery">
                     <i class="fas fa-fw fa-chart-area"></i>
                     <span>Video Gallery </span></a>
+            </li>
+             <!-- Nav Item - Charts -->
+            <li class="nav-item">
+                <a class="nav-link" href="charts.html">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>Charts</span></a>
             </li>
             <li class="nav-item">
                 <a class="nav-link" href="/admin-home/welcome">

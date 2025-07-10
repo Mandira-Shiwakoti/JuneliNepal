@@ -46,7 +46,7 @@ class PhotoController extends Controller
     public function index()
     {
         $photos = Photo::latest()->get();
-        return view('admin.photoGallery', compact('photos'));
+        return view('admin.album', compact('photos'));
     }
 
 
