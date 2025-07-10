@@ -45,6 +45,26 @@
     </div>
 @endif
     <div id="wrapper">
+        @if(session('success'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert" id="success-alert">
+        {{ session('success') }}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="dismissAlert()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <script>
+        function dismissAlert() {
+            const alert = document.getElementById('success-alert');
+            alert.remove();
+            
+            // Optional: Remove the success message from session storage
+            @php
+                session()->forget('success');
+            @endphp
+        }
+    </script>
+@endif
         <!-- Sidebar -->
         @include('admin.sidebar')
 

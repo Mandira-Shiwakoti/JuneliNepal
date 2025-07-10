@@ -107,6 +107,13 @@
                     <i class="fas fa-fw fa-chart-area"></i>
                     <span>Charts</span></a>
             </li>
+
+            <!-- Na item -Category  -->
+             <li class="nav-item">
+                <a class="nav-link" href="/admin-home/category">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>Category</span></a>
+            </li>
             <li class="nav-item">
                 <a class="nav-link" href="/admin-home/welcome">
                     <i class="fas fa-fw fa-chart-area"></i>

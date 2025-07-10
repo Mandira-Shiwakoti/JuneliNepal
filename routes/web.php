@@ -45,6 +45,13 @@ Route::get('/admin-home/welcome',[AdminController::class,'welcome']);
 
 Route::get('/admin-home/settings/user-settings',[AdminController::class,'useradd']);
 
+Route::get('/admin-home/category',[AdminController::class,'category']);
+Route::post('/admin-home/category',[AdminController::class,'addCategory'])->name('categories.store');
+Route::post('/admin-home/category/{id}',[AdminController::class,'destroy'])->name('categories.destroy');
+
+
+
+
 
 
 
