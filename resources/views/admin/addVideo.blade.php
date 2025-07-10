@@ -63,53 +63,7 @@
 
 <div id="wrapper">
     <!-- Sidebar -->
-    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
-        <!-- Sidebar Brand -->
-        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
-            <div class="sidebar-brand-icon rotate-n-15">
-                <i class="fas fa-laugh-wink"></i>
-            </div>
-            <div class="sidebar-brand-text mx-3">SB Admin <sup>2</sup></div>
-        </a>
-
-        <!-- Divider -->
-        <hr class="sidebar-divider my-0">
-
-        <!-- Dashboard -->
-        <li class="nav-item active">
-            <a class="nav-link" href="index.html">
-                <i class="fas fa-fw fa-tachometer-alt"></i>
-                <span>Dashboard</span></a>
-        </li>
-
-        <hr class="sidebar-divider">
-        <div class="sidebar-heading">Media</div>
-
-        <!-- Media Links -->
-        <li class="nav-item">
-            <a class="nav-link" href="{{url('/photo-gallery')}}">
-                <i class="fas fa-fw fa-image"></i>
-                <span>Photo Gallery</span>
-            </a>
-        </li>
-        <li class="nav-item active">
-            <a class="nav-link" href="{{url('/video-gallery')}}">
-                <i class="fas fa-fw fa-video"></i>
-                <span>Video Gallery</span>
-            </a>
-        </li>
-
-        <hr class="sidebar-divider">
-        <div class="sidebar-heading">Administration</div>
-
-        <!-- Settings -->
-        <li class="nav-item">
-            <a class="nav-link" href="#">
-                <i class="fas fa-fw fa-cog"></i>
-                <span>Settings</span>
-            </a>
-        </li>
-    </ul>
+    @include('admin.sidebar')
 
     <!-- Content Wrapper -->
     <div id="content-wrapper" class="d-flex flex-column">

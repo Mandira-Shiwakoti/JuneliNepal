@@ -83,13 +83,26 @@
                         <a class="collapse-item" href="register.html">Register</a>
                         <a class="collapse-item" href="forgot-password.html">Forgot Password</a>
                         <div class="collapse-divider"></div>
-                        <h6 class="collapse-header">Gallery Pages:</h6>
-                        <a class="collapse-item" href="{{url('/admin-home/photo-gallery')}}">Photo Gallery</a>
-                        <a class="collapse-item" href="{{url('/admin-home/video-gallery')}}">Video Gallery</a>
+                       
+                    </div>
+                </div>
+            </li>
+
+            <!-- video gallery page -->
+             <li class="nav-item">
+                <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseVideoGallery"
+                    aria-expanded="true" aria-controls="collapseVideoGallery">
+                    <i class="fas fa-fw fa-folder"></i>
+                    <span>Photo Gallery</span>
+                </a>
+                <div id="collapseVideoGallery" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+                    <div class="bg-white py-2 collapse-inner rounded">
+                        <h6 class="collapse-header">Category</h6>
+                        <a class="collapse-item" href="/admin-home/photo-gallery">Category 1</a>
+                        <a class="collapse-item" href="/admin-home/photo-gallery">Category 2 </a>
+                        <a class="collapse-item" href="/admin-home/photo-gallery">Category 3</a>
                         <div class="collapse-divider"></div>
-                        <h6 class="collapse-header">Website Pages:</h6>
-                        <a class="collapse-item" href="{{url('/admin-home/welcome')}}">Welcome Page</a>
-                        <a class="collapse-item" href="{{url('/admin-home/aboutus')}}">About Us Page</a>
+                        
                     </div>
                 </div>
             </li>
@@ -99,6 +112,21 @@
                 <a class="nav-link" href="charts.html">
                     <i class="fas fa-fw fa-chart-area"></i>
                     <span>Charts</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/admin-home/video-gallery">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>Video Gallery </span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/admin-home/welcome">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>Welcome</span></a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="/admin-home/aboutus">
+                    <i class="fas fa-fw fa-chart-area"></i>
+                    <span>About us</span></a>
             </li>
 
             <!-- Nav Item - Tables -->
@@ -123,6 +151,9 @@
                     </div>
                 </div>
             </li>
+
+
+            
 
             <!-- Divider -->
             <hr class="sidebar-divider d-none d-md-block">
