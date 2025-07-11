@@ -102,9 +102,10 @@
                                                         </a>
                                                         
                                                         <!-- Delete Button -->
-                                                        <form action="" method="POST" class="d-inline">
+                                                        <form action="{{route('categories.delete',$category->id)}}" method="POST" class="d-inline">
                                                             @csrf
-                                                            @method('DELETE')
+                                                            @method('POST')
+                                                           
                                                             <button type="submit" 
                                                                     class="btn btn-sm btn-danger"
                                                                     title="Delete Category"
@@ -118,7 +119,7 @@
                                                 
                                                 <!-- Gallery Column -->
                                                 <td>
-                                                    <a href="" 
+                                                    <a href="{{route('galleries.view',$category->id)}}" 
                                                        class="btn btn-sm btn-success"
                                                        title="View Gallery">
                                                         <i class="fas fa-images"></i>

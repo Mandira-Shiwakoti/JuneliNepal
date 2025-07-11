@@ -127,6 +127,54 @@ public function delete($id){
 
 public function editCategory($id){
     $categories=Category::all();
-    return view('admin.editCategory',compact('categories'));
+    $category=Category::find($id);
+    return view('admin.editCategory',compact('category','categories'));
 }
+
+public function updateCategory(Request $request, $id)
+{
+    // Validate incoming data
+    $request->validate([
+        'title' => 'required|string|max:255',
+       
+    ]);
+
+    // Find the category by ID
+    $category = Category::findOrFail($id);
+
+    // Update the category
+    $category->title = $request->input('title');
+    $category->save();
+
+    // Redirect with success message
+    return redirect('/admin-home/photo-gallery')->with('success', 'Category updated successfully!');
+}
+
+public function deleteCategory($id)
+{
+    // Find the category by ID or fail
+    $category = Category::findOrFail($id);
+
+    // Optional: Delete all photos related to this category if needed
+    // $category->photos()->delete();
+
+    // Delete the category
+    $category->delete();
+
+    // Redirect back with success message
+    return redirect('/admin-home/photo-gallery')->with('success', 'Category deleted successfully!');
+}
+
+public function viewGallery($id)
+{
+    // Assuming you have Category and Photo models with relationships set
+    $category = Category::with('photos')->findOrFail($id);
+
+    // Pass photos and category info to the view
+    return view('admin.gallery', [
+        'category' => $category,
+        'photos' => $category->photos,
+    ]);
+}
+
 }
