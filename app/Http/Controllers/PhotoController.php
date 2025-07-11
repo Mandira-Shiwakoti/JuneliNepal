@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use App\Models\Photo;
+use App\Models\Category;
 use Illuminate\Support\Facades\Storage;
 
 class PhotoController extends Controller
@@ -13,6 +14,7 @@ class PhotoController extends Controller
     {
         return view('admin.addphoto');
     }
+
 
     public function store(Request $request)
     {
@@ -45,8 +47,9 @@ class PhotoController extends Controller
 
     public function index()
     {
-        $photos = Photo::latest()->get();
-        return view('admin.album', compact('photos'));
+        
+        $categories=Category::with('latestPhoto')->get();
+        return view('admin.album', compact('categories'));
     }
 
 

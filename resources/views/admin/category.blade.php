@@ -135,7 +135,7 @@
                                 <table class="table table-bordered" width="100%" cellspacing="0">
                                     <thead>
                                         <tr>
-                                            <th width="10%">ID</th>
+                                            
                                             <th>Title</th>
                                             <th class="action-col">Actions</th>
                                         </tr>
@@ -143,7 +143,7 @@
                                     <tbody>
                                         @foreach($categories as $category)
                                         <tr>
-                                            <td>{{ $category->id }}</td>
+                                            
                                             <td>{{ $category->title }}</td>
                                             <td>
                                                 <form action="{{ route('categories.destroy', $category->id) }}" method="POST" style="display:inline;">
