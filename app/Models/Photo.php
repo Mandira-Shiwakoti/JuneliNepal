@@ -9,8 +9,10 @@ class Photo extends Model
 {
     use HasFactory;
     protected $fillable = [
+        'category_id',
         'title',
         'description',
+        'category',
         'image',
         'date'
     ];
@@ -24,4 +26,10 @@ class Photo extends Model
         'created_at',
         'updated_at'
     ];
+
+
+    Public function category()
+    {
+        return $this->belongsTo(Category::class);
+    }
 }

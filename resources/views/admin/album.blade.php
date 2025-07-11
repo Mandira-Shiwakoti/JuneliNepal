@@ -8,140 +8,142 @@
     <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
     <!-- SB Admin 2 CSS -->
     <link href="{{ asset('admin/css/sb-admin-2.min.css') }}" rel="stylesheet">
-    <title>Album</title>
+    <!-- Bootstrap Datepicker CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css">
     <style>
+        .album-management {
+            margin-top: 20px;
+            padding: 0 15px;
+        }
         .album-cover {
             width: 100px;
             height: 100px;
             object-fit: cover;
             border-radius: 4px;
         }
-        .action-buttons .btn {
-            padding: 0.375rem 0.5rem;
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .add-photos-btn {
+            margin-bottom: 20px;
+        }
+        .content-wrapper {
+            padding: 20px;
+        }
+        .card-body {
+            padding: 0;
+        }
+        .table-responsive {
+            padding: 20px;
+        }
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.875rem;
+        }
+        .btn-label {
+            margin-left: 5px;
         }
     </style>
+    <title>Album Management</title>
 </head>
 <body>
     <div id="wrapper">
         @include('admin.sidebar')
-
-        <!-- Content Wrapper -->
         <div id="content-wrapper" class="d-flex flex-column">
-            <!-- Main Content -->
             <div id="content">
-                <!-- Begin Page Content -->
                 <div class="container-fluid">
-                    <!-- Page Heading -->
-                    <h1 class="h3 mb-2 text-gray-800">Albums</h1>
-                    
-                    <!-- Add Album Button -->
-                    <div class="mb-4">
-                        <a href="" class="btn btn-primary">
-                            <i class="fas fa-plus"></i> Add New Album
-                        </a>
-                    </div>
-
-                    <!-- Albums Table -->
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary">Album List</h6>
-                        </div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
-                                    <thead>
-                                        <tr>
-                                            <th>Album Cover</th>
-                                            <th>Category</th>
-                                            <th>Actions</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach($categories as $category)
-                                        <tr>
-                                            <!-- Album Cover (Latest Photo) -->
-                                            <td class="align-middle">
+                    <div class="album-management">
+                        <div class="card shadow mb-4">
+                            <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                                <h6 class="m-0 font-weight-bold text-primary">Album Management</h6>
+                                <!-- Single Add Button for all categories -->
+                                <a href="{{route('photos.store')}}" class="btn btn-primary btn-sm add-photos-btn">
+                                    <i class="fas fa-plus"></i> Add Photos to Albums
+                                </a>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                                        <thead>
+                                            <tr>
+                                                <th width="15%">Album Cover</th>
+                                                <th width="25%">Category</th>
+                                                <th width="30%">Actions</th>
+                                                <th width="30%">Gallery</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach($categories as $category)
+                                            <tr>
+                                                <!-- Album Cover Column -->
+                                                <td class="text-center">
+                                                    @if($category->latestPhoto)
+                                                        <img src="{{ asset('storage/' . $category->latestPhoto->image) }}" 
+                                                             alt="{{ $category->latestPhoto->title }}"
+                                                             class="album-cover img-thumbnail">
+                                                    @else
+                                                        <span class="text-muted">No cover photo</span>
+                                                    @endif
+                                                </td>
                                                 
-                                                    <img src="{{asset('admin/storage/photos/{$category->latestPhoto->filename)}}" 
-                                                         class="album-cover" 
-                                                         alt="{{ $category->title }}">
-                                                @else
-                                                    <div class="album-cover bg-light d-flex align-items-center justify-content-center">
-                                                        <i class="fas fa-images text-muted"></i>
+                                                <!-- Category Column -->
+                                                <td>{{ $category->title }}</td>
+                                                
+                                                <!-- Actions Column -->
+                                                <td>
+                                                    <div class="action-buttons">
+                                                        <!-- Edit Button -->
+                                                        <a href="{{route('categories.edit',$category->id)}}" 
+                                                           class="btn btn-sm btn-info"
+                                                           title="Edit Category">
+                                                            <i class="fas fa-edit"></i>
+                                                            <span class="btn-label">Edit</span>
+                                                        </a>
+                                                        
+                                                        <!-- Delete Button -->
+                                                        <form action="" method="POST" class="d-inline">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="submit" 
+                                                                    class="btn btn-sm btn-danger"
+                                                                    title="Delete Category"
+                                                                    onclick="return confirm('Are you sure? This will delete all photos in this category.')">
+                                                                <i class="fas fa-trash"></i>
+                                                                <span class="btn-label">Delete</span>
+                                                            </button>
+                                                        </form>
                                                     </div>
-                                                @endif
-                                            </td>
-                                            
-                                            <!-- Category Name -->
-                                            <td class="align-middle">
-                                                <strong>{{ $category->title }}</strong>
+                                                </td>
                                                 
-                                            </td>
-                                            
-                                            <!-- Photos Count -->
-                                            
-                                            
-                                            <!-- Action Buttons -->
-                                            <td class="align-middle action-buttons">
-                                                <div class="d-flex">
-                                                    <!-- Edit Button -->
+                                                <!-- Gallery Column -->
+                                                <td>
                                                     <a href="" 
-                                                       class="btn btn-sm btn-primary mr-2" 
-                                                       title="Edit Album">
-                                                        <i class="fas fa-edit"></i>
-                                                    </a>
-                                                    
-                                                    <!-- Gallery Button -->
-                                                    <a href="" 
-                                                       class="btn btn-sm btn-success mr-2" 
+                                                       class="btn btn-sm btn-success"
                                                        title="View Gallery">
                                                         <i class="fas fa-images"></i>
+                                                        <span class="btn-label">View Gallery</span>
                                                     </a>
-                                                    
-                                                    <!-- Delete Button -->
-                                                    <form action="{{ route('categories.destroy', $category->id) }}" method="POST">
-                                                        @csrf
-                                                       
-                                                        <button type="submit" 
-                                                                class="btn btn-sm btn-danger" 
-                                                                title="Delete Album"
-                                                                onclick="return confirm('Are you sure you want to delete this album and all its photos?')">
-                                                            <i class="fas fa-trash"></i>
-                                                        </button>
-                                                    </form>
-                                                </div>
-                                            </td>
-                                        </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
+                                                </td>
+                                            </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-                <!-- /.container-fluid -->
             </div>
-            <!-- End of Main Content -->
         </div>
-        <!-- End of Content Wrapper -->
     </div>
 
-    <!-- Bootstrap Bundle with Popper -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- jQuery -->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <!-- SB Admin 2 JS -->
-    <script src="{{ asset('admin/js/sb-admin-2.min.js') }}"></script>
-    <!-- Page level plugins -->
-    <script src="{{ asset('admin/vendor/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('admin/vendor/datatables/dataTables.bootstrap4.min.js') }}"></script>
-    
     <!-- Initialize DataTables -->
     <script>
         $(document).ready(function() {
             $('#dataTable').DataTable({
                 "columnDefs": [
-                    { "orderable": false, "targets": [0, 3] } // Disable sorting for cover and actions columns
+                    { "orderable": false, "targets": [0, 2, 3] } // Disable sorting for cover and actions columns
                 ]
             });
         });

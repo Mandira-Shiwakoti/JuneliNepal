@@ -19,6 +19,7 @@ Route::get('/admin-home/photo-gallery',[PhotoController::class,'index'])->name('
 Route::prefix('/admin-home/photo-gallery')->group(function () {
     Route::get('/photo-add', [PhotoController::class, 'add'])->name('photos.add');
     Route::post('/photo-add', [PhotoController::class, 'store'])->name('photos.store');
+    Route::get('/category-edit/{id}',[PhotoController::class,'editCategory'])->name('categories.edit');
 
     Route::get('/photo-edit/{id}',[PhotoController::class,'edit'])->name('photos.edit');
     Route::post('/photo-update/{photo}',[PhotoController::class,'update'])->name('photos.update');

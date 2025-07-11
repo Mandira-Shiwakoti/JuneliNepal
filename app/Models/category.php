@@ -17,7 +17,7 @@ class category extends Model
 
     public function photos()
     {
-        return $this->hasMany(photo::class);
+        return $this->hasMany(Photo::class);
     }
 
     public function latestPhoto(){

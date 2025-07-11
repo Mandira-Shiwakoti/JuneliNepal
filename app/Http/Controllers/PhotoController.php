@@ -12,43 +12,59 @@ class PhotoController extends Controller
 {
     public function add()
     {
-        return view('admin.addphoto');
+        $categories = Category::all();
+        return view('admin.addphoto',compact('categories'));
     }
 
 
-    public function store(Request $request)
-    {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'date' => 'required|date',
-            'photo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-        ]);
+   public function store(Request $request)
+{
+    $validated = $request->validate([
+        'category_id' => 'required|exists:categories,id',
+        'title' => 'required|string|max:255',
+        'description' => 'nullable|string',
+        'date' => 'required|date',
+        'photos' => 'required|array',
+        'photos.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
+    ]);
 
-        if ($request->hasFile('photo')) {
-            // Generate a unique filename
-            $filename = Str::slug($validated['title']) . '-' . time() . '.' . $request->file('photo')->getClientOriginalExtension();
-            
-            // Store the file in 'storage/app/public/photos'
-            $path = $request->file('photo')->storeAs('photos', $filename, 'public');
+    // Debug: Log the validated data
+    \Log::info('Validated Data:', $validated);
 
-            // Save the correct path to the database
-            Photo::create([
+    if ($request->hasFile('photos')) {
+        foreach ($request->file('photos') as $photo) {
+            $filename = Str::slug($validated['title']) . '-' . time() . '-' . uniqid() . '.' . $photo->getClientOriginalExtension();
+            $path = $photo->storeAs('photos', $filename, 'public');
+
+            // Debug: Log before creating each photo
+            \Log::info('Creating photo with:', [
+                'category_id' => $validated['category_id'],
+                'title' => $validated['title'],
+                'path' => $path
+            ]);
+
+            $createdPhoto = Photo::create([
+                'category_id' => $validated['category_id'],
                 'title' => $validated['title'],
                 'description' => $validated['description'],
                 'date' => $validated['date'],
-                'image' => $path, // Save the path (e.g., 'photos/filename.jpg')
+                'image' => $path,
             ]);
-        }
 
-        return redirect()->to('/admin-home/photo-gallery')
-            ->with('success', 'Photo added successfully!');
+            // Debug: Log the created photo
+            \Log::info('Created Photo:', $createdPhoto->toArray());
+        }
     }
+
+    return redirect()->to('/admin-home/photo-gallery')
+        ->with('success', 'Photos added successfully!');
+}
+
 
     public function index()
     {
         
-        $categories=Category::with('latestPhoto')->get();
+       $categories=Category::with('latestPhoto')->get();
         return view('admin.album', compact('categories'));
     }
 
@@ -107,5 +123,10 @@ public function delete($id){
         return redirect()->route('photos.index')
                ->with('error', 'Error deleting photo: ' . $e->getMessage());
     }
+}
+
+public function editCategory($id){
+    $categories=Category::all();
+    return view('admin.editCategory',compact('categories'));
 }
 }
