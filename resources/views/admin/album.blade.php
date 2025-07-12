@@ -142,7 +142,7 @@
                                                 
                                                 <!-- Gallery Column -->
                                                 <td>
-                                                    <a href="" 
+                                                    <a href="{{route('albums.photos.show',$album->id)}}" 
                                                        class="btn btn-sm btn-success"
                                                        title="View Gallery">
                                                         <i class="fas fa-images"></i>

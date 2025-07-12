@@ -21,6 +21,12 @@ Route::prefix('/admin-home/photo-gallery')->group(function () {
     Route::get('/album-store', [PhotoController::class, 'storepage'])->name('albums.storepage');
     Route::post('/album-store', [PhotoController::class, 'store'])->name('albums.store');
     Route::post('/album-store/{id}', [PhotoController::class, 'delete'])->name('albums.delete');
+    Route::get('/album/show/{album}', [PhotoController::class, 'showPhotos'])->name('albums.photos.show');
+    Route::post('/album/show/{album}', [PhotoController::class, 'storePhotos'])->name('albums.photos.store');
+    Route::post('/album/show/delete/{photo}', [PhotoController::class, 'deletePhotos'])->name('photos.delete');
+
+
+
 
 
     Route::get('/category-edit/{id}',[PhotoController::class,'editCategory'])->name('categories.edit');
@@ -33,7 +39,6 @@ Route::prefix('/admin-home/photo-gallery')->group(function () {
     Route::get('/album-edit/{id}',[PhotoController::class,'album_edit'])->name('albums.edit');
     Route::post('/photo-update/{photo}',[PhotoController::class,'update'])->name('photos.update');
 
-    Route::post('/photo-delete/{photo}',[PhotoController::class,'delete'])->name('photos.delete');
     
     
     // Add other photo-related routes here
@@ -48,6 +53,7 @@ Route::prefix('/admin-home/video-gallery')->group(function () {
     Route::get('/video-edit/{id}',[VideoController::class,'edit'])->name('videos.edit');
     Route::post('/video-edit/{id}',[VideoController::class,'update'])->name('videos.update');
     Route::post('/video-delete/{id}',[VideoController::class,'delete'])->name('videos.delete');
+    
 });
 
 Route::get('/admin-home/aboutus',[AdminController::class,'about']);

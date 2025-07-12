@@ -9,7 +9,7 @@ class Photo extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'category_id',
+        'album_id',
         'title',
         'description',
         'category',

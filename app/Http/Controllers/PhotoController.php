@@ -130,6 +130,115 @@ class PhotoController extends Controller
         }
     }
 
+    // this is the controller function which is used to return the view for the selected album 
+    public function showPhotos(Album $album)
+{
+    return view('admin.album_photos', [
+        'album' => $album,
+        'photos' => $album->photos()->paginate(12) // Paginate photos
+    ]);
+}
+
+// this is the controller function for the storing the photos in the certain album 
+
+public function storePhotos(Request $request, Album $album)
+{
+    // Validate the request
+    $validated = $request->validate([
+        'photos' => 'required|array|max:10',
+        'photos.*' => 'image|mimes:jpeg,png,jpg,gif,webp|max:5120',
+        'photo_titles' => 'required|array|size:'.count($request->file('photos')),
+        'photo_titles.*' => 'required|string|max:255',
+        'photo_descriptions' => 'sometimes|array',
+        'photo_descriptions.*' => 'nullable|string|max:500',
+        'date' => 'required|date',
+        // Removed 'category' from validation since we'll use album title
+    ]);
+
+    try {
+        // Process each uploaded photo
+        foreach ($request->file('photos') as $index => $photo) {
+            // Generate unique filename
+            $filename = Str::slug($validated['photo_titles'][$index]) . '-' . Str::random(6) . '.' . $photo->extension();
+            
+            // Store the image
+            $path = $photo->storeAs(
+                'albums/' . $album->id, 
+                $filename, 
+                'public'
+            );
+
+            // Create photo record using album title as category
+            Photo::create([
+                'album_id' => $album->id,
+                'title' => $validated['photo_titles'][$index],
+                'description' => $validated['photo_descriptions'][$index] ?? null,
+                'category' => $album->title, // Using album title instead of form input
+                'image' => $path,
+                'date' => $validated['date'],
+            ]);
+        }
+
+        return redirect()
+            ->back()
+            ->with('success', 'Photos uploaded successfully!');
+
+    } catch (\Exception $e) {
+        \Log::error('Photo upload error: ' . $e->getMessage());
+        \Log::error($e->getTraceAsString());
+        
+        return redirect()
+            ->back()
+            ->withInput()
+            ->with('error', 'Error uploading photos: ' . $e->getMessage());
+    }
+}
+
+//  this is the controller function to delete the photos from galllery
+public function deletePhotos(Photo $photo)
+{
+    try {
+        // Verify the path exists and is valid
+        if (empty($photo->path)) {
+            throw new \Exception("Photo path is empty");
+        }
+
+        // The path is already in correct format: "albums/6/filename.jpg"
+        $relativePath = $photo->path;
+
+        // Debug: Check paths before deletion
+        \Log::debug('Deleting photo', [
+            'db_path' => $relativePath,
+            'absolute_path' => storage_path('app/public/' . $relativePath),
+            'public_url' => asset('storage/' . $relativePath)
+        ]);
+
+        // Delete from storage if exists
+        if (Storage::disk('public')->exists($relativePath)) {
+            if (!Storage::disk('public')->delete($relativePath)) {
+                throw new \Exception("Failed to delete file from storage");
+            }
+        } else {
+            \Log::warning('File not found in storage', ['path' => $relativePath]);
+        }
+
+        // Delete database record
+        $photo->delete();
+
+        return back()->with('success', 'Photo deleted successfully!');
+
+    } catch (\Exception $e) {
+        \Log::error('Photo deletion failed', [
+            'error' => $e->getMessage(),
+            'photo_id' => $photo->id ?? null,
+            'path' => $photo->path ?? null
+        ]);
+        
+        return back()->with('error', 'Failed to delete photo: ' . $e->getMessage());
+    }
+}
+
+
 public function editCategory($id){
     $categories=Category::all();
     $category=Category::find($id);
@@ -152,7 +261,7 @@ public function updateCategory(Request $request, $id)
     $category->save();
 
     // Redirect with success message
-    return redirect('/admin-home/photo-gallery')->with('success', 'Category updated successfully!');
+    return redirect()->route('albums.photos.show')->with('success', 'Category updated successfully!');
 }
 
 public function deleteCategory($id)
