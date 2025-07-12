@@ -48,6 +48,26 @@
     <title>Album Management</title>
 </head>
 <body>
+     @if(session('success'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert" id="success-alert">
+        {{ session('success') }}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="dismissAlert()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <script>
+        function dismissAlert() {
+            const alert = document.getElementById('success-alert');
+            alert.remove();
+            
+            // Optional: Remove the success message from session storage
+            @php
+                session()->forget('success');
+            @endphp
+        }
+    </script>
+@endif
     <div id="wrapper">
         @include('admin.sidebar')
         <div id="content-wrapper" class="d-flex flex-column">
@@ -98,7 +118,7 @@
                                                 <td>
                                                     <div class="action-buttons">
                                                         <!-- Edit Button -->
-                                                        <a href="" 
+                                                        <a href="{{route('albums.edit',$album->id)}}" 
                                                            class="btn btn-sm btn-primary"
                                                            title="Edit Album">
                                                             <i class="fas fa-edit"></i>
@@ -106,9 +126,9 @@
                                                         </a>
                                                         
                                                         <!-- Delete Button -->
-                                                        <form action="" method="POST" class="d-inline">
+                                                        <form action="{{route('albums.delete',$album->id)}}" method="POST" class="d-inline">
                                                             @csrf
-                                                            @method('DELETE')
+                                                            @method('POST')
                                                             <button type="submit" 
                                                                     class="btn btn-sm btn-danger"
                                                                     title="Delete Album"

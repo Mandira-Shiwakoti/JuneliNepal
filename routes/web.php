@@ -20,6 +20,8 @@ Route::prefix('/admin-home/photo-gallery')->group(function () {
     Route::get('/album', [PhotoController::class, 'add'])->name('albums.create');
     Route::get('/album-store', [PhotoController::class, 'storepage'])->name('albums.storepage');
     Route::post('/album-store', [PhotoController::class, 'store'])->name('albums.store');
+    Route::post('/album-store/{id}', [PhotoController::class, 'delete'])->name('albums.delete');
+
 
     Route::get('/category-edit/{id}',[PhotoController::class,'editCategory'])->name('categories.edit');
     Route::post('/category-update/{id}',[PhotoController::class,'updateCategory'])->name('categories.update');
@@ -28,7 +30,7 @@ Route::prefix('/admin-home/photo-gallery')->group(function () {
 
 
 
-    Route::get('/photo-edit/{id}',[PhotoController::class,'edit'])->name('photos.edit');
+    Route::get('/album-edit/{id}',[PhotoController::class,'album_edit'])->name('albums.edit');
     Route::post('/photo-update/{photo}',[PhotoController::class,'update'])->name('photos.update');
 
     Route::post('/photo-delete/{photo}',[PhotoController::class,'delete'])->name('photos.delete');

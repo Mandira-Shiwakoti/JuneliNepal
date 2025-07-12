@@ -67,9 +67,9 @@ class PhotoController extends Controller
     }
 
 
-    public function edit($id){
-        $photo=Photo::find($id);
-        return view('admin.editphoto',compact('photo'));
+    public function album_edit($id){
+        $album=Album::find($id);
+        return view('admin.editalbum',compact('album'));
     }
 
    public function update(Request $request, Photo $photo)
@@ -95,33 +95,40 @@ class PhotoController extends Controller
 
     return redirect()->to('/admin-home/photo-gallery')->with('success', 'Photo updated successfully!');
 }
-
-public function delete($id){
-   try {
-        // Find the photo by ID
-        $photo = Photo::findOrFail($id);
-
-        // Delete the associated image file from storage
-        if ($photo->image && Storage::disk('public')->exists($photo->image)) {
-            Storage::disk('public')->delete($photo->image);
+// this is the delete controller function for the delete of the album 
+ public function delete($id)
+    {
+        try {
+            // Find the album
+            $album = Album::findOrFail($id);
+            
+            // Delete associated photos first (if needed)
+            if ($album->photos()->exists()) {
+                foreach ($album->photos as $photo) {
+                    // Delete photo file from storage
+                    if ($photo->image && Storage::exists('public/' . $photo->image)) {
+                        Storage::delete('public/' . $photo->image);
+                    }
+                    $photo->delete();
+                }
+            }
+            
+            // Delete the album cover image
+            if ($album->image && Storage::exists('public/' . $album->image)) {
+                Storage::delete('public/' . $album->image);
+            }
+            
+            // Delete the album
+            $album->delete();
+            
+            return redirect()->to('/admin-home/photo-gallery')
+                            ->with('success', 'Album deleted successfully!');
+                            
+        } catch (\Exception $e) {
+            return redirect()->back()
+                            ->with('error', 'Error deleting album: ' . $e->getMessage());
         }
-
-        // Delete all photo data from database
-        $photo->delete();
-
-        // Redirect with success message
-        return redirect()->route('photos.index')
-               ->with('success', 'Photo and all its data deleted successfully');
-
-    } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
-        return redirect()->to('/admin-home/photo-gallery')
-               ->with('error', 'Photo not found');
-               
-    } catch (\Exception $e) {
-        return redirect()->route('photos.index')
-               ->with('error', 'Error deleting photo: ' . $e->getMessage());
     }
-}
 
 public function editCategory($id){
     $categories=Category::all();

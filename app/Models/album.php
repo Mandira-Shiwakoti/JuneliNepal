@@ -60,4 +60,10 @@ class Album extends Model
     {
         return $query->orderBy('date', 'desc');
     }
+
+
+    public function photos()
+    {
+        return $this->hasMany(Photo::class);
+    }
 }

@@ -28,8 +28,9 @@ class Photo extends Model
     ];
 
 
-    Public function category()
+    public function album()
     {
-        return $this->belongsTo(Category::class);
+        return $this->belongsTo(Album::class);
     }
+    
 }
