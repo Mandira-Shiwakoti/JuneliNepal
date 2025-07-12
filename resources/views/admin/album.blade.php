@@ -25,7 +25,7 @@
             display: flex;
             gap: 8px;
         }
-        .add-photos-btn {
+        .add-album-btn {
             margin-bottom: 20px;
         }
         .content-wrapper {
@@ -57,9 +57,9 @@
                         <div class="card shadow mb-4">
                             <div class="card-header py-3 d-flex justify-content-between align-items-center">
                                 <h6 class="m-0 font-weight-bold text-primary">Album Management</h6>
-                                <!-- Single Add Button for all categories -->
-                                <a href="{{route('photos.store')}}" class="btn btn-primary btn-sm add-photos-btn">
-                                    <i class="fas fa-plus"></i> Add Albums
+                                <!-- Add Album Button -->
+                                <a href="{{ route('albums.storepage') }}" class="btn btn-primary btn-sm add-album-btn">
+                                    <i class="fas fa-plus"></i> Add Album
                                 </a>
                             </div>
                             <div class="card-body p-0">
@@ -67,43 +67,52 @@
                                     <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                                         <thead>
                                             <tr>
-                                                <th width="15%">Album Cover</th>
-                                                <!-- <th width="25%">Category</th> -->
-                                                <th width="30%">Actions</th>
-                                                <th width="30%">Gallery</th>
+                                                <th width="20%">Album Cover</th>
+                                                <th width="25%">Album Title</th>
+                                                <th width="20%">Date</th>
+                                                <th width="20%">Actions</th>
+                                                <th width="15%">Gallery</th>
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            @foreach($categories as $category)
+                                            @foreach($albums as $album)
                                             <tr>
                                                 <!-- Album Cover Column -->
                                                 <td class="text-center">
-                                                    @if($category->latestPhoto)
-                                                        <img src="{{ asset('storage/' . $category->latestPhoto->image) }}" 
-                                                             alt="{{ $category->latestPhoto->title }}"
+                                                    @if($album->image)
+                                                        <img src="{{ asset('storage/' . $album->image) }}" 
+                                                             alt="{{ $album->title }}"
                                                              class="album-cover img-thumbnail">
                                                     @else
-                                                        <span class="text-muted">No cover photo</span>
+                                                        <span class="text-muted">No cover image</span>
                                                     @endif
                                                 </td>
                                                 
-                                                <!-- Category Column -->
-                                                <!-- <td>{{ $category->title }}</td> -->
+                                                <!-- Album Title Column -->
+                                                <td>{{ $album->title }}</td>
+                                                
+                                                <!-- Date Column -->
+                                                <td>{{ $album->date->format('M d, Y') }}</td>
                                                 
                                                 <!-- Actions Column -->
                                                 <td>
                                                     <div class="action-buttons">
                                                         <!-- Edit Button -->
+                                                        <a href="" 
+                                                           class="btn btn-sm btn-primary"
+                                                           title="Edit Album">
+                                                            <i class="fas fa-edit"></i>
+                                                            <span class="btn-label">Edit</span>
+                                                        </a>
                                                         
                                                         <!-- Delete Button -->
-                                                        <form action="{{route('categories.delete',$category->id)}}" method="POST" class="d-inline">
+                                                        <form action="" method="POST" class="d-inline">
                                                             @csrf
-                                                            @method('POST')
-                                                           
+                                                            @method('DELETE')
                                                             <button type="submit" 
                                                                     class="btn btn-sm btn-danger"
-                                                                    title="Delete Category"
-                                                                    onclick="return confirm('Are you sure? This will delete all photos in this category.')">
+                                                                    title="Delete Album"
+                                                                    onclick="return confirm('Are you sure you want to delete this album?')">
                                                                 <i class="fas fa-trash"></i>
                                                                 <span class="btn-label">Delete</span>
                                                             </button>
@@ -113,11 +122,11 @@
                                                 
                                                 <!-- Gallery Column -->
                                                 <td>
-                                                    <a href="{{route('galleries.view',$category->id)}}" 
+                                                    <a href="" 
                                                        class="btn btn-sm btn-success"
                                                        title="View Gallery">
                                                         <i class="fas fa-images"></i>
-                                                        <span class="btn-label">Add Gallery</span>
+                                                        <span class="btn-label">View</span>
                                                     </a>
                                                 </td>
                                             </tr>
@@ -138,7 +147,7 @@
         $(document).ready(function() {
             $('#dataTable').DataTable({
                 "columnDefs": [
-                    { "orderable": false, "targets": [0, 2, 3] } // Disable sorting for cover and actions columns
+                    { "orderable": false, "targets": [0, 3, 4] } // Disable sorting for cover, actions and gallery columns
                 ]
             });
         });

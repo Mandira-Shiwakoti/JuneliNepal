@@ -17,8 +17,10 @@ Route::get('/admin-home',function(){
 Route::get('/admin-home/photo-gallery',[PhotoController::class,'index'])->name('photos.index');
 
 Route::prefix('/admin-home/photo-gallery')->group(function () {
-    Route::get('/photo-add', [PhotoController::class, 'add'])->name('photos.add');
-    Route::post('/photo-add', [PhotoController::class, 'store'])->name('photos.store');
+    Route::get('/album', [PhotoController::class, 'add'])->name('albums.create');
+    Route::get('/album-store', [PhotoController::class, 'storepage'])->name('albums.storepage');
+    Route::post('/album-store', [PhotoController::class, 'store'])->name('albums.store');
+
     Route::get('/category-edit/{id}',[PhotoController::class,'editCategory'])->name('categories.edit');
     Route::post('/category-update/{id}',[PhotoController::class,'updateCategory'])->name('categories.update');
     Route::post('/category-delete/{id}',[PhotoController::class,'deleteCategory'])->name('categories.delete');

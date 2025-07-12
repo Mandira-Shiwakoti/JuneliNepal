@@ -6,66 +6,64 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use App\Models\Photo;
 use App\Models\Category;
+use App\Models\Album;
+
 use Illuminate\Support\Facades\Storage;
 
 class PhotoController extends Controller
 {
     public function add()
     {
-        $categories = Category::all();
-        return view('admin.addphoto',compact('categories'));
+        
+        return view('admin.addphoto');
     }
 
 
-   public function store(Request $request)
-{
-    $validated = $request->validate([
-        'category_id' => 'required|exists:categories,id',
-        'title' => 'required|string|max:255',
-        'description' => 'nullable|string',
-        'date' => 'required|date',
-        'photos' => 'required|array',
-        'photos.*' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
-    ]);
+// this is the controller function to view the add album page
+    public function storepage(){
+        return view('admin.addalbum');
+    }
 
-    // Debug: Log the validated data
-    \Log::info('Validated Data:', $validated);
+    // this is the controller function to store the album to the album page 
+    public function store(Request $request)
+    {
+        // Validate the request data
+        $validatedData = $request->validate([
+            'title' => 'required|string|max:100',
+            'description' => 'nullable|string|max:255',
+            'date' => 'required|date',
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048' // 2MB max
+        ]);
 
-    if ($request->hasFile('photos')) {
-        foreach ($request->file('photos') as $photo) {
-            $filename = Str::slug($validated['title']) . '-' . time() . '-' . uniqid() . '.' . $photo->getClientOriginalExtension();
-            $path = $photo->storeAs('photos', $filename, 'public');
+        try {
+            // Handle image upload
+            if ($request->hasFile('image')) {
+                // Store the image in the 'public/albums' directory
+                $imagePath = $request->file('image')->store('albums', 'public');
+                $validatedData['image'] = $imagePath;
+            }
 
-            // Debug: Log before creating each photo
-            \Log::info('Creating photo with:', [
-                'category_id' => $validated['category_id'],
-                'title' => $validated['title'],
-                'path' => $path
-            ]);
+            // Create the album
+            $album = Album::create($validatedData);
 
-            $createdPhoto = Photo::create([
-                'category_id' => $validated['category_id'],
-                'title' => $validated['title'],
-                'description' => $validated['description'],
-                'date' => $validated['date'],
-                'image' => $path,
-            ]);
+            // Redirect with success message
+            return redirect()->to('admin-home/photo-gallery')
+                             ->with('success', 'Album created successfully!');
 
-            // Debug: Log the created photo
-            \Log::info('Created Photo:', $createdPhoto->toArray());
+        } catch (\Exception $e) {
+            // If there's an error, redirect back with error message
+            return redirect()->back()
+                             ->withInput()
+                             ->with('error', 'Error creating album: ' . $e->getMessage());
         }
     }
-
-    return redirect()->to('/admin-home/photo-gallery')
-        ->with('success', 'Photos added successfully!');
-}
 
 
     public function index()
     {
         
-       $categories=Category::with('latestPhoto')->get();
-        return view('admin.album', compact('categories'));
+       $albums=Album::all();
+        return view('admin.album', compact('albums'));
     }
 
 
