@@ -21,10 +21,14 @@ return new class extends Migration
     /**
      * Reverse the migrations.
      */
-    public function down(): void
+    public function down()
     {
         Schema::table('photos', function (Blueprint $table) {
-            //
+            // Drop foreign key first
+            $table->dropForeign(['category_id']);
+            
+            // Then drop the column
+            $table->dropColumn('category_id');
         });
     }
 };

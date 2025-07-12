@@ -59,7 +59,7 @@
                                 <h6 class="m-0 font-weight-bold text-primary">Album Management</h6>
                                 <!-- Single Add Button for all categories -->
                                 <a href="{{route('photos.store')}}" class="btn btn-primary btn-sm add-photos-btn">
-                                    <i class="fas fa-plus"></i> Add Photos to Albums
+                                    <i class="fas fa-plus"></i> Add Albums
                                 </a>
                             </div>
                             <div class="card-body p-0">
@@ -68,7 +68,7 @@
                                         <thead>
                                             <tr>
                                                 <th width="15%">Album Cover</th>
-                                                <th width="25%">Category</th>
+                                                <!-- <th width="25%">Category</th> -->
                                                 <th width="30%">Actions</th>
                                                 <th width="30%">Gallery</th>
                                             </tr>
@@ -88,18 +88,12 @@
                                                 </td>
                                                 
                                                 <!-- Category Column -->
-                                                <td>{{ $category->title }}</td>
+                                                <!-- <td>{{ $category->title }}</td> -->
                                                 
                                                 <!-- Actions Column -->
                                                 <td>
                                                     <div class="action-buttons">
                                                         <!-- Edit Button -->
-                                                        <a href="{{route('categories.edit',$category->id)}}" 
-                                                           class="btn btn-sm btn-info"
-                                                           title="Edit Category">
-                                                            <i class="fas fa-edit"></i>
-                                                            <span class="btn-label">Edit</span>
-                                                        </a>
                                                         
                                                         <!-- Delete Button -->
                                                         <form action="{{route('categories.delete',$category->id)}}" method="POST" class="d-inline">
@@ -123,7 +117,7 @@
                                                        class="btn btn-sm btn-success"
                                                        title="View Gallery">
                                                         <i class="fas fa-images"></i>
-                                                        <span class="btn-label">View Gallery</span>
+                                                        <span class="btn-label">Add Gallery</span>
                                                     </a>
                                                 </td>
                                             </tr>

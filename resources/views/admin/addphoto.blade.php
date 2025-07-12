@@ -45,15 +45,7 @@
                             <form action="{{ route('photos.store') }}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 
-                                <div class="mb-3">
-                                    <label for="category_id" class="form-label">Category</label>
-                                    <select class="form-control" id="category_id" name="category_id" required>
-                                        <option value="">Select Category</option>
-                                        @foreach($categories as $category)
-                                            <option value="{{ $category->id }}">{{ $category->title }}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
+                                
                                 
                                 <div class="mb-3">
                                     <label for="title" class="form-label">Title</label>
@@ -73,9 +65,7 @@
                                 <div class="mb-3">
                                     <label for="photos" class="form-label">Photos</label>
                                     <input type="file" class="form-control" id="photos" name="photos[]" multiple accept="image/*" required>
-                                    <button type="button" class="btn btn-secondary btn-sm add-more-btn" id="addMorePhotos">
-                                        <i class="fas fa-plus"></i> Add More Photos
-                                    </button>
+                                    
                                     <div class="image-preview-container" id="imagePreviewContainer"></div>
                                 </div>
                                 
