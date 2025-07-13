@@ -141,7 +141,7 @@
 </head>
 <body>
     <div id="wrapper">
-        @include('admin.sidebar')
+     
 
         <!-- Main Content -->
         <div id="content" class="p-4">
@@ -151,7 +151,7 @@
                     @method('PUT')
                     
                     <div class="form-container">
-                        <h2 class="h4 mb-4 text-gray-800">Edit Post</h2>
+                        <!-- <h2 class="h4 mb-4 text-gray-800">Edit Post</h2> -->
                         
                         <div class="mb-3">
                             <label for="edit_title" class="form-label">Title</label>
