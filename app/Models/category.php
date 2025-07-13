@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Photo;
 
-class category extends Model
+class Category extends Model
 {
     use HasFactory;
     protected $fillable = [
@@ -15,13 +15,11 @@ class category extends Model
 
 
 
-    public function photos()
-    {
-        return $this->hasMany(Photo::class);
-    }
+    
 
-    public function latestPhoto(){
-        return $this->hasOne(photo::class)->latest();
+    public function posts():HasMany
+    {
+        return $this->hasMany(Post::class);
     }
     
 }

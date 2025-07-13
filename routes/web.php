@@ -31,14 +31,13 @@ Route::prefix('/admin-home/photo-gallery')->group(function () {
 
 
 
-    // this is the route for the post component in the sidebar 
-    Route::get('/admin-home/post',[PostController::class,'viewPost'])->name('admin.post');
+    
 
 
 
 
 
-
+    //   this is the controller for  the category section 
     Route::get('/category-edit/{id}',[PhotoController::class,'editCategory'])->name('categories.edit');
     Route::post('/category-update/{id}',[PhotoController::class,'updateCategory'])->name('categories.update');
     Route::post('/category-delete/{id}',[PhotoController::class,'deleteCategory'])->name('categories.delete');
@@ -55,6 +54,17 @@ Route::prefix('/admin-home/photo-gallery')->group(function () {
     
     // Add other photo-related routes here
 });
+    // this is the route for the post component in the sidebar 
+
+Route::get('/admin-home/post',[PostController::class,'viewPost'])->name('admin.post');
+Route::post('/admin-home/store',[PostController::class,'storePost'])->name('posts.store');
+
+// Edit routes
+Route::get('/post/{post}/edit', [PostController::class, 'edit'])->name('posts.edit');
+Route::put('/post/{post}', [PostController::class, 'update'])->name('posts.update');
+
+// Delete route
+Route::delete('/post/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
 
 Route::get('/admin-home/video-gallery',[VideoController::class,'index'])->name('videos.index');
 
