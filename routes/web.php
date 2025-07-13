@@ -23,7 +23,9 @@ Route::prefix('/admin-home/photo-gallery')->group(function () {
     Route::post('/album-store/{id}', [PhotoController::class, 'delete'])->name('albums.delete');
     Route::get('/album/show/{album}', [PhotoController::class, 'showPhotos'])->name('albums.photos.show');
     Route::post('/album/show/{album}', [PhotoController::class, 'storePhotos'])->name('albums.photos.store');
-    Route::post('/album/show/delete/{photo}', [PhotoController::class, 'deletePhotos'])->name('photos.delete');
+    Route::post('/album/{album}/photo/{photo}/delete', [PhotoController::class, 'deletePhotos'])->name('albums.photos.delete');
+    Route::post('/album/{album}/photo/{photo}', [PhotoController::class, 'updatePhotos'])->name('albums.photos.update');
+
 
 
 
@@ -37,7 +39,9 @@ Route::prefix('/admin-home/photo-gallery')->group(function () {
 
 
     Route::get('/album-edit/{id}',[PhotoController::class,'album_edit'])->name('albums.edit');
-    Route::post('/photo-update/{photo}',[PhotoController::class,'update'])->name('photos.update');
+    Route::post('/album-edit/{id}',[PhotoController::class,'update'])->name('albums.update');
+
+    // Route::post('/photo-update/{photo}',[PhotoController::class,'update'])->name('photos.update');
 
     
     

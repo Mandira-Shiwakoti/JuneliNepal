@@ -43,7 +43,7 @@
                             <h6 class="m-0 font-weight-bold text-primary">Album Details</h6>
                         </div>
                         <div class="card-body">
-                            <form action="" method="POST" enctype="multipart/form-data">
+                            <form action="{{route('albums.update',$album->id)}}" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 @method('POST')
                                 

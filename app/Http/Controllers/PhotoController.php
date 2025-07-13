@@ -195,31 +195,34 @@ public function storePhotos(Request $request, Album $album)
 }
 
 //  this is the controller function to delete the photos from galllery
-public function deletePhotos(Photo $photo)
+public function deletePhotos($album, $photo)
 {
+   
     try {
-        // Verify the path exists and is valid
-        if (empty($photo->path)) {
-            throw new \Exception("Photo path is empty");
-        }
+        // Find the photo with album relationship
+        $photo = Photo::where('id', $photo)
+                     ->where('album_id', $album)
+                     ->firstOrFail();
 
-        // The path is already in correct format: "albums/6/filename.jpg"
-        $relativePath = $photo->path;
 
-        // Debug: Check paths before deletion
-        \Log::debug('Deleting photo', [
-            'db_path' => $relativePath,
-            'absolute_path' => storage_path('app/public/' . $relativePath),
-            'public_url' => asset('storage/' . $relativePath)
+                      \Log::debug('Storage verification', [
+    'relative_path' => $photo->image,
+    'absolute_path' => storage_path('app/public/' . $photo->image),
+    'file_exists' => file_exists(storage_path('app/public/' . $photo->image)),
+    'storage_exists' => Storage::disk('public')->exists($photo->image)
+]);
+        
+        \Log::info('Deleting photo', [
+            'photo_id' => $photo->id,
+            'album_id' => $photo->album_id,
+            'path' => $photo->image
         ]);
 
         // Delete from storage if exists
-        if (Storage::disk('public')->exists($relativePath)) {
-            if (!Storage::disk('public')->delete($relativePath)) {
+        if (Storage::disk('public')->exists($photo->image)) {
+            if (!Storage::disk('public')->delete($photo->image)) {
                 throw new \Exception("Failed to delete file from storage");
             }
-        } else {
-            \Log::warning('File not found in storage', ['path' => $relativePath]);
         }
 
         // Delete database record
@@ -230,14 +233,47 @@ public function deletePhotos(Photo $photo)
     } catch (\Exception $e) {
         \Log::error('Photo deletion failed', [
             'error' => $e->getMessage(),
-            'photo_id' => $photo->id ?? null,
-            'path' => $photo->path ?? null
+            'photo_id' => $photo,
+            'album_id' => $album,
+            'trace' => $e->getTraceAsString()
         ]);
         
         return back()->with('error', 'Failed to delete photo: ' . $e->getMessage());
     }
 }
 
+
+
+// this is the controller function to update the photos 
+public function updatePhotos(Request $request, Album $album, Photo $photo)
+{
+    $validated = $request->validate([
+        'title' => 'required|string|max:255',
+        'description' => 'nullable|string',
+        'date' => 'required|date',
+        'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
+    ]);
+
+    // Update photo data
+    $photo->title = $validated['title'];
+    $photo->description = $validated['description'];
+    $photo->date = $validated['date'];
+
+    // Handle image update if provided
+    if ($request->hasFile('image')) {
+        // Delete old image if it exists
+        if ($photo->image && Storage::exists($photo->image)) {
+            Storage::delete($photo->image);
+        }
+        
+        // Store new image
+        $photo->image = $request->file('image')->store('albums/' . $album->id, 'public');
+    }
+
+    $photo->save();
+
+    return response()->json(['message' => 'Photo updated successfully']);
+}
 
 public function editCategory($id){
     $categories=Category::all();
