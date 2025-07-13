@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\VideoController;
+use App\Http\Controllers\PostController;
+
 
 
 Route::get('/', function () {
@@ -25,6 +27,12 @@ Route::prefix('/admin-home/photo-gallery')->group(function () {
     Route::post('/album/show/{album}', [PhotoController::class, 'storePhotos'])->name('albums.photos.store');
     Route::post('/album/{album}/photo/{photo}/delete', [PhotoController::class, 'deletePhotos'])->name('albums.photos.delete');
     Route::post('/album/{album}/photo/{photo}', [PhotoController::class, 'updatePhotos'])->name('albums.photos.update');
+
+
+
+
+    // this is the route for the post component in the sidebar 
+    Route::get('/admin-home/post',[PostController::class,'viewPost'])->name('admin.post');
 
 
 
