@@ -7,7 +7,11 @@ use App\Http\Controllers\VideoController;
 use App\Http\Controllers\PostController;
 
 
+// disable the public registration 
+Auth::routes(['register'=>false]);
 
+
+ 
 Route::get('/', function () {
     return view('frontend.home');
 });
@@ -98,3 +102,7 @@ Route::post('/admin-home/category/{id}',[AdminController::class,'destroy'])->nam
 
 
 
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
