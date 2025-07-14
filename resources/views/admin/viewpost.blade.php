@@ -22,6 +22,17 @@
         #resetFilter {
             margin-top: 0.5rem;
         }
+        .form-section {
+            background-color: #f8f9fc;
+            padding: 1.5rem;
+            border-radius: 0.35rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+        }
+        .edit-form-section {
+            display: none;
+            margin-top: 2rem;
+        }
     </style>
 </head>
 <body>
@@ -65,10 +76,90 @@
                         </div>
                     </div>
 
-                    <!-- Add Post Button -->
+                    <!-- Add Post Section -->
+                    <div class="form-section card shadow mb-4" id="addPostSection">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Add New Post</h5>
+                            <button class="btn btn-sm btn-secondary" id="hideAddForm">
+                                <i class="fas fa-times"></i> Hide
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <form action="{{route('posts.store')}}" method="POST" enctype="multipart/form-data">
+                                @csrf
+                                @method('POST')
+                                <div class="mb-3">
+                                    <label for="title" class="form-label">Title</label>
+                                    <input type="text" class="form-control" id="title" name="title" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="description" class="form-label">Description</label>
+                                    <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="category_id" class="form-label">Category</label>
+                                        <select class="form-select" id="category_id" name="category_id" style="color: black; background-color: white;">
+                                            <option value="">Select Category</option>
+                                            @foreach($categories as $category)
+                                            <option value="{{ $category->id }}">{{ $category->title }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="new_category" class="form-label">Or Add New Category</label>
+                                        <input type="text" class="form-control" id="new_category" name="new_category" placeholder="Enter new category">
+                                    </div>
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="date" class="form-label">Date</label>
+                                        <input type="datetime-local" class="form-control" id="date" name="date" required>
+                                    </div>
+                                    <div class="col-md-6 d-flex align-items-end">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="is_draft" name="is_draft">
+                                            <label class="form-check-label" for="is_draft">
+                                                Save as Draft
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="file" class="form-label">Upload File</label>
+                                    <input class="form-control" type="file" id="file" name="file">
+                                    <small class="text-muted">Supported file types: PDF, DOC, JPG, PNG, etc. (Max 10MB)</small>
+                                </div>
+                                
+                                <div class="d-flex justify-content-end">
+                                    <button type="button" class="btn btn-secondary me-2" id="cancelAdd">Cancel</button>
+                                    <button type="submit" class="btn btn-primary">Save Post</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Edit Post Section -->
+                    <div class="edit-form-section card shadow mb-4" id="editPostSection">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="mb-0">Edit Post</h5>
+                            <button class="btn btn-sm btn-secondary" id="hideEditForm">
+                                <i class="fas fa-times"></i> Hide
+                            </button>
+                        </div>
+                        <div class="card-body" id="editPostFormContainer">
+                            <!-- Edit form will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Posts Table Section -->
                     <div class="d-flex justify-content-between mb-4">
                         <h1 class="h3 mb-0 text-gray-800">Posts</h1>
-                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addPostModal">
+                        <button class="btn btn-primary" id="showAddForm">
                             <i class="fas fa-plus"></i> Add Post
                         </button>
                     </div>
@@ -131,97 +222,6 @@
         <!-- End of Content Wrapper -->
     </div>
 
-    <!-- Add Post Modal -->
-    <div class="modal fade" id="addPostModal" tabindex="-1" aria-labelledby="addPostModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="addPostModalLabel">Add New Post</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <form action="{{route('posts.store')}}" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    @method('POST')
-                    <div class="modal-body">
-                        <div class="mb-3">
-                            <label for="title" class="form-label">Title</label>
-                            <input type="text" class="form-control" id="title" name="title" required>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label for="description" class="form-label">Description</label>
-                            <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
-                        </div>
-                        
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label for="category_id" class="form-label">Category</label>
-                                <select class="form-select" id="category_id" name="category_id" style="color: black; background-color: white;">
-                                    <option value="">Select Category</option>
-                                    @foreach($categories as $category)
-                                    <option value="{{ $category->id }}">{{ $category->title }}</option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="new_category" class="form-label">Or Add New Category</label>
-                                <input type="text" class="form-control" id="new_category" name="new_category" placeholder="Enter new category">
-                            </div>
-                        </div>
-                        
-                        <div class="row mb-3">
-                            <div class="col-md-6">
-                                <label for="date" class="form-label">Date</label>
-                                <input type="datetime-local" class="form-control" id="date" name="date" required>
-                            </div>
-                            <div class="col-md-6 d-flex align-items-end">
-                                <div class="form-check">
-                                    <input class="form-check-input" type="checkbox" id="is_draft" name="is_draft">
-                                    <label class="form-check-label" for="is_draft">
-                                        Save as Draft
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label for="file" class="form-label">Upload File</label>
-                            <input class="form-control" type="file" id="file" name="file">
-                            <small class="text-muted">Supported file types: PDF, DOC, JPG, PNG, etc. (Max 10MB)</small>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary">Save Post</button>
-                    </div>
-                </form>
-            </div>
-        </div>
-    </div>
-
-    <!-- Edit Post Modal -->
-    <div class="modal fade" id="editPostModal" tabindex="-1" aria-labelledby="editPostModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="editPostModalLabel">Edit Post</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                </div>
-                <form id="editPostForm" method="POST" enctype="multipart/form-data">
-                    @csrf
-                    @method('PUT')
-                    <div class="modal-body" id="editPostModalBody">
-                        <!-- Content will be loaded via AJAX -->
-                    </div>
-                    <!-- <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                        <button type="submit" class="btn btn-primary">Update Post</button>
-                    </div> -->
-                </form>
-            </div>
-        </div>
-    </div>
-
     <!-- JavaScript Libraries -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -229,6 +229,29 @@
     
     <script>
     $(document).ready(function() {
+        // Initially hide the add post form
+        $('#addPostSection').hide();
+        
+        // Show add post form
+        $('#showAddForm').click(function() {
+            $('#addPostSection').show();
+            $('#editPostSection').hide();
+            $(this).hide();
+            window.scrollTo(0, 0);
+        });
+        
+        // Hide add post form
+        $('#hideAddForm, #cancelAdd').click(function(e) {
+            e.preventDefault();
+            $('#addPostSection').hide();
+            $('#showAddForm').show();
+        });
+        
+        // Hide edit post form
+        $('#hideEditForm').click(function() {
+            $('#editPostSection').hide();
+        });
+
         // Delete post confirmation
         $('.delete-post').click(function(e) {
             e.preventDefault();
@@ -255,9 +278,11 @@
             e.preventDefault();
             const postId = $(this).data('id');
             $.get(`/post/${postId}/edit`, function(data) {
-                $('#editPostModalBody').html(data);
-                $('#editPostForm').attr('action', `/post/${postId}`);
-                $('#editPostModal').modal('show');
+                $('#editPostFormContainer').html(data);
+                $('#editPostSection').show();
+                $('#addPostSection').hide();
+                $('#showAddForm').show();
+                window.scrollTo(0, 0);
             });
         });
 
