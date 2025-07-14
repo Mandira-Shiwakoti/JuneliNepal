@@ -21,7 +21,8 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'is_admin',
+        'role',
+        'is_admin'
     ];
 
     /**
@@ -46,5 +47,9 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_admin'=>'boolean',
         ];
+    }
+
+    public function isMasterAdmin(){
+        return $this->role === 'master';
     }
 }
