@@ -25,15 +25,7 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
          return view('admin.home');
     });
 
-    // Profile Routes
-    Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::post('profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::get('site-settings',[SiteController::class,'index'])->name('site.manage');
-    Route::post('site-store',[SiteController::class,'store'])->name('site.store');
-    Route::get('site-edit/{id}',[SiteController::class,'edit'])->name('site.edit');
-    Route::post('site-update/{id}',[SiteController::class,'update'])->name('site.update');
-    Route::post('site-delete/{id}',[SiteController::class,'destroy'])->name('site.delete');
-
+   
     // Master Admin Only Routes
     Route::middleware('master_admin')->group(function () {
         Route::get('/users',[ UserController::class,'index'])->name('users.manage');
@@ -42,6 +34,16 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
         Route::get('/users/create/{user}',[ UserController::class,'edit'])->name('users.edit');
         Route::put('/users/create/{user}',[ UserController::class,'update'])->name('users.update');
         Route::get('/users/delete/{user}',[ UserController::class,'destroy'])->name('users.destroy');
+         
+        // Profile Routes
+        Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::post('profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::get('site-settings',[SiteController::class,'index'])->name('site.manage');
+        Route::post('site-store',[SiteController::class,'store'])->name('site.store');
+        Route::get('site-edit/{id}',[SiteController::class,'edit'])->name('site.edit');
+        Route::post('site-update/{id}',[SiteController::class,'update'])->name('site.update');
+        Route::post('site-delete/{id}',[SiteController::class,'destroy'])->name('site.delete');
+
         
 
 
