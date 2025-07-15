@@ -80,7 +80,7 @@
     </script>
 @endif
     <!-- Sidebar - Unchanged -->
-    
+     <div id="wrapper">
 @include('admin.sidebar')
     <!-- Main Content Area -->
     <div class="container-fluid p-4" style="flex: 1;">
@@ -163,6 +163,7 @@
             </div>
         </div>
     </div>
+</div>
 </div>
 
 <!-- JavaScript Libraries -->

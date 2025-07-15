@@ -7,6 +7,8 @@ use App\Http\Controllers\VideoController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\SiteController;
+
 
 // Authentication Routes (with registration disabled)
 Auth::routes(['register' => false]);
@@ -26,6 +28,11 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
     // Profile Routes
     Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::post('profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::get('site-settings',[SiteController::class,'index'])->name('site.manage');
+    Route::post('site-store',[SiteController::class,'store'])->name('site.store');
+    Route::get('site-edit/{id}',[SiteController::class,'edit'])->name('site.edit');
+    Route::post('site-update/{id}',[SiteController::class,'update'])->name('site.update');
+    Route::post('site-delete/{id}',[SiteController::class,'destroy'])->name('site.delete');
 
     // Master Admin Only Routes
     Route::middleware('master_admin')->group(function () {
@@ -33,6 +40,7 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
         Route::get('/users/create',[ UserController::class,'create'])->name('users.create');
         Route::post('/users/create',[ UserController::class,'store'])->name('users.store');
         Route::get('/users/create/{user}',[ UserController::class,'edit'])->name('users.edit');
+        Route::put('/users/create/{user}',[ UserController::class,'update'])->name('users.update');
         Route::get('/users/delete/{user}',[ UserController::class,'destroy'])->name('users.destroy');
         
 

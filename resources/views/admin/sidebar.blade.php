@@ -144,6 +144,7 @@
                         <h6 class="collapse-header">Settings Options:</h6>
                         <a class="collapse-item" href="{{route('profile.edit')}}">User Settings</a>
                         <a class="collapse-item" href="{{route('users.manage')}}">Manage Users</a>
+                         <a class="collapse-item" href="{{route('site.manage')}}">Site settings</a>
                     </div>
                 </div>
             </li>
