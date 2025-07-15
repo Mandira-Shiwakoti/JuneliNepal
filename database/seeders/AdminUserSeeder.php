@@ -14,10 +14,11 @@ class AdminUserSeeder extends Seeder
     {
         \App\Models\User::create(
             [
-                'name'=>'Admin',
+                'name'=>'Master Admin',
                 'email'=>'admin@example.com',
-                'password'=>bcrypt('admin123'),
+                'password'=>\Illuminate\Support\Facades\Hash::make('admin123'),
                 'is_admin'=>true,
+                'role' =>'master'
             ]
             );
     }

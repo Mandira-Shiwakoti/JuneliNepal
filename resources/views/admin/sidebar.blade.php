@@ -142,8 +142,8 @@
                 <div id="collapseSettings" class="collapse" aria-labelledby="headingSettings" data-parent="#accordionSidebar">
                     <div class="bg-white py-2 collapse-inner rounded">
                         <h6 class="collapse-header">Settings Options:</h6>
-                        <a class="collapse-item" href="{{url('/admin-home/settings/user-settings')}}">User Settings</a>
-                        <a class="collapse-item" href="{{url('/admin-home/settings/sample')}}">Sample</a>
+                        <a class="collapse-item" href="{{route('profile.edit')}}">User Settings</a>
+                        <a class="collapse-item" href="{{route('users.manage')}}">Manage Users</a>
                     </div>
                 </div>
             </li>

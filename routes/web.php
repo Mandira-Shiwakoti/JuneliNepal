@@ -5,104 +5,90 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\VideoController;
 use App\Http\Controllers\PostController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\UserController;
 
+// Authentication Routes (with registration disabled)
+Auth::routes(['register' => false]);
 
-// disable the public registration 
-Auth::routes(['register'=>false]);
-
-
- 
+// Public Route
 Route::get('/', function () {
     return view('frontend.home');
 });
 
-Route::get('/admin-home',function(){
-    return view('admin.home');
+// Admin Routes Group
+Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
+    // Admin Dashboard
+    Route::get('/', function () {
+         return view('admin.home');
+    });
+
+    // Profile Routes
+    Route::get('profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('profile', [ProfileController::class, 'update'])->name('profile.update');
+
+    // Master Admin Only Routes
+    Route::middleware('master_admin')->group(function () {
+        Route::get('/users',[ UserController::class,'index'])->name('users.manage');
+        Route::get('/users/create',[ UserController::class,'create'])->name('users.create');
+        Route::post('/users/create',[ UserController::class,'store'])->name('users.store');
+        Route::get('/users/create/{user}',[ UserController::class,'edit'])->name('users.edit');
+        Route::get('/users/delete/{user}',[ UserController::class,'destroy'])->name('users.destroy');
+        
+
+
+    });
+
+    // Photo Gallery Routes
+    Route::prefix('/photo-gallery')->group(function () {
+        Route::get('/', [PhotoController::class, 'index'])->name('photos.index');
+        Route::get('/album', [PhotoController::class, 'add'])->name('albums.create');
+        Route::get('/album-store', [PhotoController::class, 'storepage'])->name('albums.storepage');
+        Route::post('/album-store', [PhotoController::class, 'store'])->name('albums.store');
+        Route::post('/album-store/{id}', [PhotoController::class, 'delete'])->name('albums.delete');
+        Route::get('/album/show/{album}', [PhotoController::class, 'showPhotos'])->name('albums.photos.show');
+        Route::post('/album/show/{album}', [PhotoController::class, 'storePhotos'])->name('albums.photos.store');
+        Route::post('/album/{album}/photo/{photo}/delete', [PhotoController::class, 'deletePhotos'])->name('albums.photos.delete');
+        Route::post('/album/{album}/photo/{photo}', [PhotoController::class, 'updatePhotos'])->name('albums.photos.update');
+        
+        // Category Routes
+        Route::get('/category-edit/{id}', [PhotoController::class, 'editCategory'])->name('categories.edit');
+        Route::post('/category-update/{id}', [PhotoController::class, 'updateCategory'])->name('categories.update');
+        Route::post('/category-delete/{id}', [PhotoController::class, 'deleteCategory'])->name('categories.delete');
+        Route::get('/view-Gallery/{id}', [PhotoController::class, 'viewGallery'])->name('galleries.view');
+        
+        // Album Edit Routes
+        Route::get('/album-edit/{id}', [PhotoController::class, 'album_edit'])->name('albums.edit');
+        Route::post('/album-edit/{id}', [PhotoController::class, 'update'])->name('albums.update');
+    });
+
+    // Post Routes
+    Route::get('/post', [PostController::class, 'viewPost'])->name('admin.post');
+    Route::post('/store', [PostController::class, 'storePost'])->name('posts.store');
+    Route::get('/post/{post}/edit', [PostController::class, 'edit'])->name('posts.edit');
+    Route::put('/post/{post}', [PostController::class, 'update'])->name('posts.update');
+    Route::delete('/post/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
+
+    // Video Gallery Routes
+    Route::prefix('/video-gallery')->group(function () {
+        Route::get('/', [VideoController::class, 'index'])->name('videos.index');
+        Route::get('/video-add', [VideoController::class, 'add'])->name('videos.add');
+        Route::post('/video-add', [VideoController::class, 'store'])->name('videos.store');
+        Route::get('/video-edit/{id}', [VideoController::class, 'edit'])->name('videos.edit');
+        Route::post('/video-edit/{id}', [VideoController::class, 'update'])->name('videos.update');
+        Route::post('/video-delete/{id}', [VideoController::class, 'delete'])->name('videos.delete');
+    });
+
+    // Miscellaneous Admin Routes
+    Route::get('/aboutus', [AdminController::class, 'about']);
+    Route::get('/welcome', [AdminController::class, 'welcome']);
+    Route::get('/settings/user-settings', [AdminController::class, 'useradd']);
+    
+    // Category Routes (outside photo-gallery)
+    Route::get('/category', [AdminController::class, 'category']);
+    Route::post('/category', [AdminController::class, 'addCategory'])->name('categories.store');
+    Route::post('/category/{id}', [AdminController::class, 'destroy'])->name('categories.destroy');
 });
 
-Route::get('/admin-home/photo-gallery',[PhotoController::class,'index'])->name('photos.index');
-
-Route::prefix('/admin-home/photo-gallery')->group(function () {
-    Route::get('/album', [PhotoController::class, 'add'])->name('albums.create');
-    Route::get('/album-store', [PhotoController::class, 'storepage'])->name('albums.storepage');
-    Route::post('/album-store', [PhotoController::class, 'store'])->name('albums.store');
-    Route::post('/album-store/{id}', [PhotoController::class, 'delete'])->name('albums.delete');
-    Route::get('/album/show/{album}', [PhotoController::class, 'showPhotos'])->name('albums.photos.show');
-    Route::post('/album/show/{album}', [PhotoController::class, 'storePhotos'])->name('albums.photos.store');
-    Route::post('/album/{album}/photo/{photo}/delete', [PhotoController::class, 'deletePhotos'])->name('albums.photos.delete');
-    Route::post('/album/{album}/photo/{photo}', [PhotoController::class, 'updatePhotos'])->name('albums.photos.update');
-
-
-
-
-    
-
-
-
-
-
-    //   this is the controller for  the category section 
-    Route::get('/category-edit/{id}',[PhotoController::class,'editCategory'])->name('categories.edit');
-    Route::post('/category-update/{id}',[PhotoController::class,'updateCategory'])->name('categories.update');
-    Route::post('/category-delete/{id}',[PhotoController::class,'deleteCategory'])->name('categories.delete');
-    Route::get('/view-Gallery/{id}',[PhotoController::class,'viewGallery'])->name('galleries.view');
-
-
-
-    Route::get('/album-edit/{id}',[PhotoController::class,'album_edit'])->name('albums.edit');
-    Route::post('/album-edit/{id}',[PhotoController::class,'update'])->name('albums.update');
-
-    // Route::post('/photo-update/{photo}',[PhotoController::class,'update'])->name('photos.update');
-
-    
-    
-    // Add other photo-related routes here
-});
-    // this is the route for the post component in the sidebar 
-
-Route::get('/admin-home/post',[PostController::class,'viewPost'])->name('admin.post');
-Route::post('/admin-home/store',[PostController::class,'storePost'])->name('posts.store');
-
-// Edit routes
-Route::get('/post/{post}/edit', [PostController::class, 'edit'])->name('posts.edit');
-Route::put('/post/{post}', [PostController::class, 'update'])->name('posts.update');
-
-// Delete route
-Route::delete('/post/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
-
-Route::get('/admin-home/video-gallery',[VideoController::class,'index'])->name('videos.index');
-
-
-Route::prefix('/admin-home/video-gallery')->group(function () {
-    Route::get('/video-add', [VideoController::class, 'add'])->name('videos.index');
-    Route::post('/video-add',[VideoController::class,'store'])->name('videos.store');
-    Route::get('/video-edit/{id}',[VideoController::class,'edit'])->name('videos.edit');
-    Route::post('/video-edit/{id}',[VideoController::class,'update'])->name('videos.update');
-    Route::post('/video-delete/{id}',[VideoController::class,'delete'])->name('videos.delete');
-    
-});
-
-Route::get('/admin-home/aboutus',[AdminController::class,'about']);
-Route::get('/admin-home/welcome',[AdminController::class,'welcome']);
-
-Route::get('/admin-home/settings/user-settings',[AdminController::class,'useradd']);
-
-Route::get('/admin-home/category',[AdminController::class,'category']);
-Route::post('/admin-home/category',[AdminController::class,'addCategory'])->name('categories.store');
-Route::post('/admin-home/category/{id}',[AdminController::class,'destroy'])->name('categories.destroy');
-
-
-
-
-
-
-
-
-
-
-
-
-
-Auth::routes();
-
+// Home Route (keep this at bottom if needed for legacy reasons)
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

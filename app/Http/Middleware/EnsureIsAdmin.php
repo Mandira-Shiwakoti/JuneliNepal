@@ -5,6 +5,8 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Auth;
+
 
 class EnsureIsAdmin
 {
@@ -15,6 +17,9 @@ class EnsureIsAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if(!auth()->check() || !in_array(auth()->user()->role,['master','admin'])){
+            return redirect('/login')->with('error','Unauthorized access');
+        }
         return $next($request);
     }
 }

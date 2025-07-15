@@ -15,6 +15,9 @@ class EnsureIsMasterAdmin
      */
     public function handle(Request $request, Closure $next): Response
     {
+        if(!auth()->check() || auth()->user()->role !=='master'){
+            return redirect('/admin-home')->with('error','Master admin access only');
+        }
         return $next($request);
     }
 }
