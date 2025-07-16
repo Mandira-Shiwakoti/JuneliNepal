@@ -23,6 +23,11 @@ class SiteController extends Controller
         'site_logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
         'email' => 'required|email|max:255',
         'phone_number' => 'required|string|max:20',
+        'address' => 'nullable|string|max:500',
+        'fb_link' => 'nullable|url|max:255',
+        'insta_link' => 'nullable|url|max:255',
+        'twitter_link' => 'nullable|url|max:255',
+        'tiktok_link' => 'nullable|url|max:255',
     ]);
 
     // Handle file upload
@@ -42,53 +47,62 @@ public function edit($id){
     return view('admin.siteedit',compact('site'));
 }
 
-public function update(Request $request, Site $site)
+public function update(Request $request, $id)
 {
-    $validated = $request->validate([
+    // Validate the request data
+    $validatedData = $request->validate([
         'sitename' => 'required|string|max:255',
         'site_link' => 'required|url|max:255',
         'site_logo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-        'email' => 'required|email|max:255',
-        'phone_number' => 'required|string|max:20',
+        'email' => 'nullable|email|max:255',
+        'phone_number' => 'nullable|string|max:20',
+        'address' => 'nullable|string|max:500',
+        'fb_link' => 'nullable|url|max:255',
+        'insta_link' => 'nullable|url|max:255',
+        'twitter_link' => 'nullable|url|max:255',
+        'tiktok_link' => 'nullable|url|max:255',
     ]);
 
-    // Handle file upload if new logo provided
+    // Find the site to update
+    $site = Site::findOrFail($id);
+
+    // Handle file upload
     if ($request->hasFile('site_logo')) {
         // Delete old logo if exists
         if ($site->site_logo) {
-            Storage::disk('public')->delete($site->site_logo);
+            Storage::delete($site->site_logo);
         }
         
-        $path = $request->file('site_logo')->store('site-logos', 'public');
-        $validated['site_logo'] = $path;
+        // Store new logo
+        $path = $request->file('site_logo')->store('public/site_logos');
+        $validatedData['site_logo'] = str_replace('public/', '', $path);
     } else {
-        // Keep the existing logo if no new one uploaded
-        $validated['site_logo'] = $site->site_logo;
+        // Keep the existing logo if no new file was uploaded
+        $validatedData['site_logo'] = $request->current_logo;
     }
 
-    $site->update($validated);
+    // Update the site
+    $site->update($validatedData);
 
     return redirect()->route('site.manage')
-        ->with('success', 'Site updated successfully.');
+        ->with('success', 'Site updated successfully');
 }
 
-public function destroy(Site $site)
+public function destroy($id)
 {
-    try {
-        // Delete logo file if exists
-        if ($site->site_logo && Storage::disk('public')->exists($site->site_logo)) {
-            Storage::disk('public')->delete($site->site_logo);
-        }
-        
-        $site->delete();
-        
-        return redirect()->route('site.manage')
-            ->with('success', 'Site deleted successfully.');
-            
-    } catch (\Exception $e) {
-        return redirect()->back()
-            ->with('error', 'Error deleting site: '.$e->getMessage());
+    // Find the site to delete
+    $site = Site::findOrFail($id);
+
+    // Delete the logo file if exists
+    if ($site->site_logo) {
+        Storage::delete($site->site_logo);
     }
+
+    // Delete the site record
+    $site->delete();
+
+    return redirect()->route('site.manage')
+        ->with('success', 'Site deleted successfully');
 }
 
 

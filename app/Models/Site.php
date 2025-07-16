@@ -12,7 +12,12 @@ class Site extends Model
         'site_link',
         'site_logo',
         'email',
-        'phone_number'
+        'phone_number',
+        'address',
+        'fb_link',
+        'insta_link',
+        'twitter_link',
+        'tiktok_link'
     ];
 
     public function getLogoUrlAttribute(){

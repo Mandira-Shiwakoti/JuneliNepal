@@ -21,6 +21,13 @@
             max-height: 100px;
             margin-top: 10px;
         }
+        .social-input-group {
+            margin-bottom: 15px;
+        }
+        .social-input-group .input-group-prepend .input-group-text {
+            min-width: 40px;
+            justify-content: center;
+        }
     </style>
 </head>
 <body id="page-top">
@@ -54,14 +61,14 @@
                                 @csrf
 
                                 <div class="form-group row">
-                                    <label for="sitename" class="col-md-2 col-form-label">Site Name</label>
+                                    <label for="sitename" class="col-md-2 col-form-label">Site Name *</label>
                                     <div class="col-md-10">
                                         <input type="text" class="form-control" id="sitename" name="sitename" required>
                                     </div>
                                 </div>
 
                                 <div class="form-group row">
-                                    <label for="site_link" class="col-md-2 col-form-label">Site Link</label>
+                                    <label for="site_link" class="col-md-2 col-form-label">Site Link *</label>
                                     <div class="col-md-10">
                                         <input type="url" class="form-control" id="site_link" name="site_link" required>
                                     </div>
@@ -91,6 +98,54 @@
                                 </div>
 
                                 <div class="form-group row">
+                                    <label for="address" class="col-md-2 col-form-label">Address</label>
+                                    <div class="col-md-10">
+                                        <textarea class="form-control" id="address" name="address" rows="2"></textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label class="col-md-2 col-form-label">Social Links</label>
+                                    <div class="col-md-10">
+                                        <div class="social-input-group">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fab fa-facebook-f"></i></span>
+                                                </div>
+                                                <input type="url" class="form-control" id="fb_link" name="fb_link" placeholder="Facebook URL">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="social-input-group">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fab fa-instagram"></i></span>
+                                                </div>
+                                                <input type="url" class="form-control" id="insta_link" name="insta_link" placeholder="Instagram URL">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="social-input-group">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fab fa-twitter"></i></span>
+                                                </div>
+                                                <input type="url" class="form-control" id="twitter_link" name="twitter_link" placeholder="Twitter URL">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="social-input-group">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fab fa-tiktok"></i></span>
+                                                </div>
+                                                <input type="url" class="form-control" id="tiktok_link" name="tiktok_link" placeholder="TikTok URL">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
                                     <div class="col-md-10 offset-md-2">
                                         <button type="submit" class="btn btn-primary">
                                             <i class="fas fa-save"></i> Save Site
@@ -111,10 +166,8 @@
                                 <table class="table table-bordered" width="100%" cellspacing="0">
                                     <thead>
                                         <tr>
-                                            <th>ID</th>
                                             <th>Logo</th>
                                             <th>Site Name</th>
-                                            <th>Site Link</th>
                                             <th>Email</th>
                                             <th>Phone</th>
                                             <th>Actions</th>
@@ -123,28 +176,25 @@
                                     <tbody>
                                         @foreach($sites as $site)
                                             <tr>
-                                                <td>{{ $site->id }}</td>
                                                 <td>
-                                            @if($site->site_logo)
-                                               <img src="{{ Storage::url($site->site_logo) }}" alt="Logo" class="logo-preview">
-                                            @else
-                                              No Logo
-                                              @endif
-                                            </td>
+                                                    @if($site->site_logo)
+                                                        <img src="{{ Storage::url($site->site_logo) }}" alt="Logo" class="logo-preview">
+                                                    @else
+                                                        No Logo
+                                                    @endif
+                                                </td>
                                                 <td>{{ $site->sitename }}</td>
-                                                <td><a href="{{ $site->site_link }}" target="_blank">{{ $site->site_link }}</a></td>
                                                 <td>{{ $site->email ?? 'N/A' }}</td>
                                                 <td>{{ $site->phone_number ?? 'N/A' }}</td>
                                                 <td class="action-buttons">
-                                                    <a href="{{route('site.edit',$site->id)}}" class="btn btn-sm btn-primary" title="Edit">Edit
-                                                        <i class="fas fa-edit"></i>
+                                                    <a href="{{route('site.edit',$site->id)}}" class="btn btn-sm btn-primary" title="Edit">
+                                                        <i class="fas fa-edit"></i> Edit
                                                     </a>
                                                     <form action="{{route('site.delete',$site->id)}}" method="POST" onsubmit="return confirm('Are you sure you want to delete this site?')">
                                                         @csrf
                                                        
                                                         <button type="submit" class="btn btn-sm btn-danger" title="Delete">
-                                                            Delete
-                                                            <i class="fas fa-trash"></i>
+                                                            <i class="fas fa-trash"></i> Delete
                                                         </button>
                                                     </form>
                                                 </td>
@@ -165,6 +215,7 @@
     <script src="{{ asset('admin/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
     <script src="{{ asset('admin/vendor/jquery-easing/jquery.easing.min.js') }}"></script>
     <script src="{{ asset('admin/js/sb-admin-2.min.js') }}"></script>
+    <script src="{{ asset('vendor/fontawesome-free/js/all.min.js') }}"></script>
 
     <!-- Logo Preview Script -->
     <script>

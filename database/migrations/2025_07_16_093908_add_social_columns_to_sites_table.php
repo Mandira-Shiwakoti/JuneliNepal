@@ -12,7 +12,11 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('sites', function (Blueprint $table) {
-            //
+            $table->text('address')->nullable();
+            $table->string('fb_link', 255)->nullable()->after('address');
+            $table->string('insta_link', 255)->nullable()->after('fb_link');
+            $table->string('twitter_link', 255)->nullable()->after('insta_link');
+            $table->string('tiktok_link', 255)->nullable()->after('twitter_link');
         });
     }
 
@@ -22,7 +26,13 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('sites', function (Blueprint $table) {
-            //
+            $table->dropColumn([
+                'address',
+                'fb_link',
+                'insta_link',
+                'twitter_link',
+                'tiktok_link'
+            ]);
         });
     }
 };

@@ -14,6 +14,13 @@
             max-height: 150px;
             margin: 10px 0;
         }
+        .social-input-group {
+            margin-bottom: 15px;
+        }
+        .social-input-group .input-group-prepend .input-group-text {
+            min-width: 40px;
+            justify-content: center;
+        }
     </style>
 </head>
 <body id="page-top">
@@ -43,7 +50,7 @@
                         <div class="card-body">
                             <form method="POST" action="{{ route('site.update', $site->id) }}" enctype="multipart/form-data">
                                 @csrf
-                                @method('POST')
+                               
 
                                 <div class="form-group row">
                                     <label for="sitename" class="col-md-2 col-form-label">Site Name</label>
@@ -65,8 +72,11 @@
                                         <input type="file" class="form-control-file" id="site_logo" name="site_logo" accept="image/*">
                                         <small class="form-text text-muted">Leave blank to keep current logo</small>
                                         @if($site->site_logo)
-                                            <img src="{{ Storage::url($site->site_logo) }}" alt="Current Logo" class="logo-preview">
+                                            <img src="{{ Storage::url($site->site_logo) }}" alt="Current Logo" class="logo-preview" id="logo-preview">
+                                        @else
+                                            <img src="#" alt="Logo Preview" class="logo-preview d-none" id="logo-preview">
                                         @endif
+                                        <input type="hidden" name="current_logo" value="{{ $site->site_logo }}">
                                     </div>
                                 </div>
 
@@ -81,6 +91,54 @@
                                     <label for="phone_number" class="col-md-2 col-form-label">Phone Number</label>
                                     <div class="col-md-10">
                                         <input type="tel" class="form-control" id="phone_number" name="phone_number" value="{{ old('phone_number', $site->phone_number) }}">
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="address" class="col-md-2 col-form-label">Address</label>
+                                    <div class="col-md-10">
+                                        <textarea class="form-control" id="address" name="address" rows="3">{{ old('address', $site->address) }}</textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label class="col-md-2 col-form-label">Social Links</label>
+                                    <div class="col-md-10">
+                                        <div class="social-input-group">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fab fa-facebook-f"></i></span>
+                                                </div>
+                                                <input type="url" class="form-control" id="fb_link" name="fb_link" value="{{ old('fb_link', $site->fb_link) }}" placeholder="Facebook URL">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="social-input-group">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fab fa-instagram"></i></span>
+                                                </div>
+                                                <input type="url" class="form-control" id="insta_link" name="insta_link" value="{{ old('insta_link', $site->insta_link) }}" placeholder="Instagram URL">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="social-input-group">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fab fa-twitter"></i></span>
+                                                </div>
+                                                <input type="url" class="form-control" id="twitter_link" name="twitter_link" value="{{ old('twitter_link', $site->twitter_link) }}" placeholder="Twitter URL">
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="social-input-group">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text"><i class="fab fa-tiktok"></i></span>
+                                                </div>
+                                                <input type="url" class="form-control" id="tiktok_link" name="tiktok_link" value="{{ old('tiktok_link', $site->tiktok_link) }}" placeholder="TikTok URL">
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -104,15 +162,17 @@
 
     <script src="{{ asset('admin/vendor/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('admin/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('vendor/fontawesome-free/js/all.min.js') }}"></script>
     <script>
         // Preview image before upload
         document.getElementById('site_logo').addEventListener('change', function(e) {
-            const preview = document.querySelector('.logo-preview');
+            const preview = document.getElementById('logo-preview');
             const file = e.target.files[0];
             const reader = new FileReader();
             
             reader.onload = function() {
                 preview.src = reader.result;
+                preview.classList.remove('d-none');
             }
             
             if (file) {
