@@ -129,8 +129,8 @@
                         <div class="col-12">
                             <div class="card shadow mb-4">
                                 <div class="card-body text-center">
-                                    <h1 class="display-4">Welcome to the Dashboard</h1>
-                                    <p class="lead">You are logged in as {{ auth()->user()->name }} ({{ auth()->user()->role }})</p>
+                                    <h1 class="display-4">Welcome, {{ auth()->user()->name }} ({{ auth()->user()->role }})</h1>
+                                    <p class="lead"></p>
                                 </div>
                             </div>
                         </div>
