@@ -77,6 +77,12 @@
             <span>About us</span></a>
     </li>
 
+    <li class="nav-item">
+        <a class="nav-link" href="/admin-home/our-team">
+            <i class="fas fa-fw fa-chart-area"></i>
+            <span>Our Team</span></a>
+    </li>
+
     <!-- Nav Item - Tables -->
     
 

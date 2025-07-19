@@ -18,7 +18,8 @@ class Album extends Model
         'title',
         'description', 
         'date',
-        'image'
+        'image',
+        'slider'
     ];
 
     /**

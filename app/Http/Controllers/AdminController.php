@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Validator;
 
 use Illuminate\Http\Request;
 use App\Models\Category;
+use App\Models\Team;
 
 class AdminController extends Controller
 {
@@ -57,6 +58,81 @@ class AdminController extends Controller
         return redirect()->to('/admin-home/category')
         ->with('success','Category deleted successfully');
 
+    }
+
+
+    public function TeamPage(){
+        $teamMembers=Team::all();
+        return view('admin.team',compact('teamMembers'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:teams,email',
+            'address' => 'required|string',
+            'contact' => 'required|string',
+            'facebook_link' => 'nullable|url',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        if ($request->hasFile('image')) {
+            $validated['image'] = $request->file('image')->store('team', 'public');
+        }
+
+        Team::create($validated);
+
+        return redirect()->to('/admin-home/our-team')->with('success', 'Team member added successfully!');
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Team $team)
+    {
+        return view('admin.team-edit', compact('team'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Team $team)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|unique:teams,email,'.$team->id,
+            'address' => 'required|string',
+            'contact' => 'required|string',
+            'facebook_link' => 'nullable|url',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+        ]);
+
+        if ($request->hasFile('image')) {
+            // Delete old image if exists
+            if ($team->image) {
+                Storage::disk('public')->delete($team->image);
+            }
+            $validated['image'] = $request->file('image')->store('team', 'public');
+        }
+
+        $team->update($validated);
+
+        return redirect()->to('/admin-home/our-team')->with('success', 'Team member updated successfully!');
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function delete(Team $team)
+    {
+        if ($team->image) {
+            Storage::disk('public')->delete($team->image);
+        }
+        
+        $team->delete();
+
+        return redirect()->to('/admin-home/our-team')->with('success', 'Team member deleted successfully!');
     }
     }
 

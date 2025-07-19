@@ -60,6 +60,7 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
         Route::post('/album/show/{album}', [PhotoController::class, 'storePhotos'])->name('albums.photos.store');
         Route::post('/album/{album}/photo/{photo}/delete', [PhotoController::class, 'deletePhotos'])->name('albums.photos.delete');
         Route::post('/album/{album}/photo/{photo}', [PhotoController::class, 'updatePhotos'])->name('albums.photos.update');
+        Route::post('/album/{album}/toggle-slider',[PhotoController::class,'toggleSlider']) ->name('albums.toggle-slider');
         
         // Category Routes
         Route::get('/category-edit/{id}', [PhotoController::class, 'editCategory'])->name('categories.edit');
@@ -93,6 +94,13 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/aboutus', [AdminController::class, 'about']);
     Route::get('/welcome', [AdminController::class, 'welcome']);
     Route::get('/settings/user-settings', [AdminController::class, 'useradd']);
+    Route::get('/our-team',[AdminController::class,'TeamPage']);
+    Route::post('/our-team/store',[AdminController::class,'Store'])->name('team.store');
+    Route::get('/our-team/{id}/edit',[AdminController::class,'Edit'])->name('team.edit');
+    Route::get('/our-team/{id}/delete',[AdminController::class,'delete'])->name('team.destroy');
+    Route::post('/our-team/update/{team}',[AdminController::class,'update'])->name('team.update');
+
+
     
     // Category Routes (outside photo-gallery)
     Route::get('/category', [AdminController::class, 'category']);

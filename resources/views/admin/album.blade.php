@@ -44,6 +44,19 @@
         .btn-label {
             margin-left: 5px;
         }
+        /* Style for slider button */
+        .btn-slider {
+            background-color: #dc3545; /* Red color */
+            color: white;
+            border: none;
+        }
+        .btn-slider:hover {
+            background-color: #c82333; /* Darker red on hover */
+            color: white;
+        }
+        .btn-slider.active {
+            background-color: #28a745; /* Green when active */
+        }
     </style>
     <title>Album Management</title>
 </head>
@@ -87,11 +100,12 @@
                                     <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
                                         <thead>
                                             <tr>
-                                                <th width="20%">Album Cover</th>
-                                                <th width="25%">Album Title</th>
-                                                <th width="20%">Date</th>
+                                                <th width="15%">Album Cover</th>
+                                                <th width="20%">Album Title</th>
+                                                <th width="15%">Date</th>
                                                 <th width="20%">Actions</th>
                                                 <th width="15%">Gallery</th>
+                                                <th width="15%">Slider</th> <!-- New column for slider button -->
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -149,6 +163,16 @@
                                                         <span class="btn-label">View</span>
                                                     </a>
                                                 </td>
+                                                
+                                                <!-- Slider Column -->
+                                                <td>
+                                                    <button class="btn btn-sm btn-slider @if($album->slider) active @endif" 
+                                                            onclick="toggleSlider({{ $album->id }}, this)"
+                                                            title="Toggle Slider Status">
+                                                        <i class="fas fa-sliders-h"></i>
+                                                        <span class="btn-label">Slider</span>
+                                                    </button>
+                                                </td>
                                             </tr>
                                             @endforeach
                                         </tbody>
@@ -167,10 +191,42 @@
         $(document).ready(function() {
             $('#dataTable').DataTable({
                 "columnDefs": [
-                    { "orderable": false, "targets": [0, 3, 4] } // Disable sorting for cover, actions and gallery columns
+                    { "orderable": false, "targets": [0, 3, 4, 5] } // Disable sorting for cover, actions, gallery and slider columns
                 ]
             });
         });
+        
+        function toggleSlider(albumId, button) {
+            if (confirm('Are you sure you want to change the slider status for this album?')) {
+                // Send AJAX request to update slider status
+                fetch(`/albums/${albumId}/toggle-slider`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                    },
+                    body: JSON.stringify({
+                        _method: 'PUT'
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Toggle button appearance
+                        button.classList.toggle('active');
+                        
+                        // Show success message
+                        alert('Slider status updated successfully!');
+                    } else {
+                        alert('Failed to update slider status.');
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('An error occurred while updating slider status.');
+                });
+            }
+        }
     </script>
-</body>
+</body> 
 </html>
