@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Validator;
-
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Team;
@@ -89,16 +89,18 @@ class AdminController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(Team $team)
+    public function edit($id)
     {
+        $team=Team::find($id);
         return view('admin.team-edit', compact('team'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Team $team)
+    public function update(Request $request, $id)
     {
+        $team=Team::find($id);
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:teams,email,'.$team->id,
@@ -124,8 +126,9 @@ class AdminController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function delete(Team $team)
+    public function delete($id)
     {
+        $team=Team::find($id);
         if ($team->image) {
             Storage::disk('public')->delete($team->image);
         }

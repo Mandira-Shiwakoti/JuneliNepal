@@ -28,6 +28,7 @@
             box-shadow: 0 0 15px rgba(0,0,0,0.1);
             max-width: 800px;
             margin: 0 auto;
+            margin-left:-100px;
         }
         .image-preview-container {
             text-align: center;
@@ -54,16 +55,16 @@
                     <!-- Page Heading -->
                     <div class="d-sm-flex align-items-center justify-content-between mb-4">
                         <h1 class="h3 mb-0 text-gray-800">Edit Team Member</h1>
-                        <a href="url('/admin-home/our-team')" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
+                        <a href="{{url('/admin-home/our-team')}}" class="d-none d-sm-inline-block btn btn-sm btn-secondary shadow-sm">
                             <i class="fas fa-arrow-left fa-sm text-white-50"></i> Back to Team
                         </a>
                     </div>
                     
                     <!-- Edit Form -->
                     <div class="form-container">
-                        <form action="{{ route('team.update', ['team' => $team->id]) }}" method="POST" enctype="multipart/form-data">
+                        <form action="{{ route('team.update',$team->id) }}" method="POST" enctype="multipart/form-data">
                             @csrf
-                            @method('PUT')
+                            
                             
                             <div class="image-preview-container">
                                 <span class="current-image-label">Current Image:</span>
@@ -130,7 +131,7 @@
                                 <button type="submit" class="btn btn-primary px-4">
                                     <i class="fas fa-save mr-2"></i> Update Team Member
                                 </button>
-                                <a href="url(/admin-home/our-team)" class="btn btn-secondary ml-2">
+                                <a href="{{url('/admin-home/our-team')}}" class="btn btn-secondary ml-2">
                                     Cancel
                                 </a>
                             </div>

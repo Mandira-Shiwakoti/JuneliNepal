@@ -97,8 +97,8 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/our-team',[AdminController::class,'TeamPage']);
     Route::post('/our-team/store',[AdminController::class,'Store'])->name('team.store');
     Route::get('/our-team/{id}/edit',[AdminController::class,'Edit'])->name('team.edit');
-    Route::get('/our-team/{id}/delete',[AdminController::class,'delete'])->name('team.destroy');
-    Route::post('/our-team/update/{team}',[AdminController::class,'update'])->name('team.update');
+    Route::post('/our-team/{id}/delete',[AdminController::class,'delete'])->name('team.destroy');
+    Route::post('/our-team/update/{id}',[AdminController::class,'update'])->name('team.update');
 
 
     
