@@ -20,14 +20,14 @@
 	<link href="https://fonts.googleapis.com/css2?family=Roboto&family=Work+Sans:wght@400;700&display=swap" rel="stylesheet">
 
 
-	<link rel="stylesheet" href="fonts/icomoon/style.css">
-	<link rel="stylesheet" href="fonts/flaticon/font/flaticon.css">
+	<link rel="stylesheet" href="{{asset('assets/fonts/icomoon/style.css')}}">
+	<link rel="stylesheet" href="{{asset('assets/fonts/flaticon/font/flaticon.css')}}">
 
-	<link rel="stylesheet" href="css/tiny-slider.css">
-	<link rel="stylesheet" href="css/aos.css">
-	<link rel="stylesheet" href="css/flatpickr.min.css">
-	<link rel="stylesheet" href="css/glightbox.min.css">
-	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="{{asset('assets/css/tiny-slider.css')}}">
+	<link rel="stylesheet" href="{{asset('assets/css/aos.css')}}">
+	<link rel="stylesheet" href="{{asset('assets/css/flatpickr.min.css')}}">
+	<link rel="stylesheet" href="{{asset('assets/css/glightbox.min.css')}}">
+	<link rel="stylesheet" href="{{asset('assets/css/style.css')}}">
 
 	<title>Volunteer &mdash; Free Bootstrap 5 Website Template by Untree.co</title>
 </head>
@@ -115,7 +115,7 @@
 					<div class="item">
 
 						<div class="feature bg-color-1">
-							<img src="images/person_1.jpg" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
+							<img src="{{asset('assets/images/person_1.jpg')}}" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
 
 							<h3 class="mb-0">James Scott</h3>
 							<span class="text-black-50 mb-3 d-block">CEO, Co-Founder</span>
@@ -129,7 +129,7 @@
 					<div class="item">
 
 						<div class="feature bg-color-2">
-							<img src="images/person_2.jpg" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
+							<img src="{{asset('assets/images/person_2.jpg')}}" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
 
 							<h3 class="mb-0">Hannah White</h3>
 							<span class="text-black-50 mb-3 d-block">CEO, Co-Founder</span>
@@ -143,7 +143,7 @@
 					<div class="item">
 
 						<div class="feature bg-color-3">
-							<img src="images/person_3.jpg" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
+							<img src="{{asset('assets/images/person_3.jpg')}}" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
 
 							<h3 class="mb-0">Amy Perez</h3>
 							<span class="text-black-50 mb-3 d-block">CEO, Co-Founder</span>
@@ -157,7 +157,7 @@
 					<div class="item">
 
 						<div class="feature bg-color-4">
-							<img src="images/person_4.jpg" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
+							<img src="{{asset('assets/images/person_4.jpg')}}" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
 
 							<h3 class="mb-0">Brian Nance</h3>
 							<span class="text-black-50 mb-3 d-block">CEO, Co-Founder</span>
@@ -171,7 +171,7 @@
 					<div class="item">
 
 						<div class="feature bg-color-5">
-							<img src="images/person_2.jpg" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
+							<img src="{{asset('assets/images/person_2.jpg')}}" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
 
 							<h3 class="mb-0">Stephanie Kenney</h3>
 							<span class="text-black-50 mb-3 d-block">CEO, Co-Founder</span>
@@ -185,7 +185,7 @@
 					<div class="item">
 
 						<div class="feature bg-color-6">
-							<img src="images/person_3.jpg" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
+							<img src="{{asset('assets/images/person_3.jpg')}}" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
 
 							<h3 class="mb-0">Amy Perez</h3>
 							<span class="text-black-50 mb-3 d-block">CEO, Co-Founder</span>
@@ -257,49 +257,49 @@
 				<div class="item">
 					<a class="instagram-item">
 						<span class="icon-instagram"></span>
-						<img src="images/img_v_8-min.jpg" alt="Image" class="img-fluid">		
+						<img src="{{asset('assets/images/img_v_8-min.jpg')}}" alt="Image" class="img-fluid">		
 					</a>
 				</div>
 
 				<div class="item">
 					<a class="instagram-item">
 						<span class="icon-instagram"></span>
-						<img src="images/img_v_2-min.jpg" alt="Image" class="img-fluid">		
+						<img src="{{asset('assets/images/img_v_2-min.jpg')}}" alt="Image" class="img-fluid">		
 					</a>
 				</div>
 
 				<div class="item">
 					<a class="instagram-item">
 						<span class="icon-instagram"></span>
-						<img src="images/img_v_3-min.jpg" alt="Image" class="img-fluid">		
+						<img src="{{asset('assets/images/img_v_3-min.jpg')}}" alt="Image" class="img-fluid">		
 					</a>
 				</div>
 
 				<div class="item">
 					<a class="instagram-item">
 						<span class="icon-instagram"></span>
-						<img src="images/img_v_4-min.jpg" alt="Image" class="img-fluid">		
+						<img src="{{asset('assets/images/img_v_4-min.jpg')}}" alt="Image" class="img-fluid">		
 					</a>
 				</div>
 
 				<div class="item">
 					<a class="instagram-item">
 						<span class="icon-instagram"></span>
-						<img src="images/img_v_5-min.jpg" alt="Image" class="img-fluid">		
+						<img src="{{asset('assets/images/img_v_5-min.jpg')}}" alt="Image" class="img-fluid">		
 					</a>
 				</div>
 
 				<div class="item">
 					<a class="instagram-item">
 						<span class="icon-instagram"></span>
-						<img src="images/img_v_6-min.jpg" alt="Image" class="img-fluid">		
+						<img src="{{asset('assets/images/img_v_6-min.jpg')}}" alt="Image" class="img-fluid">		
 					</a>
 				</div>
 
 				<div class="item">
 					<a class="instagram-item">
 						<span class="icon-instagram"></span>
-						<img src="images/img_v_7-min.jpg" alt="Image" class="img-fluid">		
+						<img src="{{asset('assets/images/img_v_7-min.jpg')}}" alt="Image" class="img-fluid">		
 					</a>
 				</div>
 
@@ -396,16 +396,16 @@
 		</div>
 	</div>
 
-	<script src="js/bootstrap.bundle.min.js"></script>
-	<script src="js/tiny-slider.js"></script>
+	<script src="{{asset('assets/js/bootstrap.bundle.min.js')}}"></script>
+	<script src="{{asset('assets/js/tiny-slider.js')}}"></script>
 
-	<script src="js/flatpickr.min.js"></script>
-	<script src="js/glightbox.min.js"></script>
+	<script src="{{asset('assets/js/flatpickr.min.js')}}"></script>
+	<script src="{{asset('assets/js/glightbox.min.js')}}"></script>
 
 
-	<script src="js/aos.js"></script>
-	<script src="js/navbar.js"></script>
-	<script src="js/counter.js"></script>
-	<script src="js/custom.js"></script>
+	<script src="{{asset('assets/js/aos.js')}}"></script>
+	<script src="{{asset('assets/js/navbar.js')}}"></script>
+	<script src="{{asset('assets/js/counter.js')}}"></script>
+	<script src="{{asset('assets/js/custom.js')}}"></script>
 </body>
 </html>
