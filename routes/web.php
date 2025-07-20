@@ -8,6 +8,8 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\SiteController;
+use App\Http\Controllers\LinkController;
+
 
 
 // Authentication Routes (with registration disabled)
@@ -15,7 +17,7 @@ Auth::routes(['register' => false]);
 
 // Public Route
 Route::get('/', function () {
-    return view('frontend.home');
+    return view('frontend.index');
 });
 
 // Admin Routes Group
@@ -99,6 +101,12 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
     Route::get('/our-team/{id}/edit',[AdminController::class,'Edit'])->name('team.edit');
     Route::post('/our-team/{id}/delete',[AdminController::class,'delete'])->name('team.destroy');
     Route::post('/our-team/update/{id}',[AdminController::class,'update'])->name('team.update');
+    Route::get('/important-link',[LinkController::class,'index']);
+    Route::post('/important-link/add',[LinkController::class,'store'])->name('links.store');
+    Route::post('/important-link/{id}/update',[LinkController::class,'update'])->name('links.update');
+    Route::post('/important-link/delete/{id}',[LinkController::class,'destroy'])->name('links.destroy');
+    Route::post('/important-link/edit/{id}',[LinkController::class,'edit'])->name('links.edit');
+
 
 
     

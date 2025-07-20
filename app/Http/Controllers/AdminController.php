@@ -7,6 +7,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Team;
+use App\Models\Link;
+
 
 class AdminController extends Controller
 {
@@ -137,5 +139,12 @@ class AdminController extends Controller
 
         return redirect()->to('/admin-home/our-team')->with('success', 'Team member deleted successfully!');
     }
+
+
+    public function linkView(){
+        $links=Link::all();
+        return view('admin.link',compact('links'));
     }
+
+}
 

@@ -6,9 +6,10 @@
             <i class="fas fa-laugh-wink"></i>
         </div>
         <div class="sidebar-brand-text mx-3">
-    @auth
-        {{ auth()->user()->name }}
-    @endauth</div>
+            @auth
+                {{ auth()->user()->name }}
+            @endauth
+        </div>
     </a>
 
     <!-- Divider -->
@@ -24,67 +25,72 @@
     <!-- Divider -->
     <hr class="sidebar-divider">
 
+    <!-- Heading -->
+    <div class="sidebar-heading">
+        Content
+    </div>
+
+    <!-- Nav Item - Photo Gallery -->
+    <li class="nav-item">
+        <a class="nav-link" href="/admin-home/photo-gallery">
+            <i class="fas fa-fw fa-image"></i>
+            <span>Photo Gallery</span></a>
+    </li>
     
-   
+    <!-- Nav Item - Video Gallery -->
+    <li class="nav-item">
+        <a class="nav-link" href="/admin-home/video-gallery">
+            <i class="fas fa-fw fa-video"></i>
+            <span>Video Gallery</span></a>
+    </li>
+    
+    <!-- Nav Item - Post -->
+    <li class="nav-item">
+        <a class="nav-link" href="{{route('admin.post')}}">
+            <i class="fas fa-fw fa-newspaper"></i>
+            <span>Post</span></a>
+    </li>
+
+    <!-- Nav Item - Category -->
+    <li class="nav-item">
+        <a class="nav-link" href="/admin-home/category">
+            <i class="fas fa-fw fa-list"></i>
+            <span>Category</span></a>
+    </li>
 
     <!-- Divider -->
     <hr class="sidebar-divider">
 
     <!-- Heading -->
     <div class="sidebar-heading">
-        Addons
+        Pages
     </div>
 
-    <!-- Nav Item - Pages Collapse Menu -->
-    
-
+    <!-- Pages Dropdown Menu -->
     <li class="nav-item">
-        <a class="nav-link" href="/admin-home/photo-gallery">
-            <i class="fas fa-fw fa-chart-area"></i>
-            <span>Photo Gallery</span></a>
+        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapsePages" 
+           aria-expanded="true" aria-controls="collapsePages">
+            <i class="fas fa-fw fa-file"></i>
+            <span>Pages</span>
+        </a>
+        <div id="collapsePages" class="collapse" aria-labelledby="headingPages" data-parent="#accordionSidebar">
+            <div class="bg-white py-2 collapse-inner rounded">
+                <h6 class="collapse-header">Page Management:</h6>
+                <a class="collapse-item" href="/admin-home/welcome">
+                    <i class="fas fa-fw fa-home mr-2"></i>Welcome
+                </a>
+                <a class="collapse-item" href="/admin-home/aboutus">
+                    <i class="fas fa-fw fa-info-circle mr-2"></i>About Us
+                </a>
+                <a class="collapse-item" href="/admin-home/our-team">
+                    <i class="fas fa-fw fa-users mr-2"></i>Our Team
+                </a>
+                <a class="collapse-item" href="/admin-home/important-link">
+                    <i class="fas fa-fw fa-link mr-2"></i>Important Link
+                </a>
+            </div>
+        </div>
     </li>
-    
-    <!-- video gallery page -->
-    <li class="nav-item">
-        <a class="nav-link" href="/admin-home/video-gallery">
-            <i class="fas fa-fw fa-chart-area"></i>
-            <span>Video Gallery</span></a>
-    </li>
-    
-    <!-- Nav Item - Charts -->
-    <li class="nav-item">
-        <a class="nav-link" href="{{route('admin.post')}}">
-            <i class="fas fa-fw fa-chart-area"></i>
-            <span>Post</span></a>
-    </li>
-
-    <!-- Nav item -Category -->
-    <li class="nav-item">
-        <a class="nav-link" href="/admin-home/category">
-            <i class="fas fa-fw fa-chart-area"></i>
-            <span>Category</span></a>
-    </li>
-    
-    <li class="nav-item">
-        <a class="nav-link" href="/admin-home/welcome">
-            <i class="fas fa-fw fa-chart-area"></i>
-            <span>Welcome</span></a>
-    </li>
-    
-    <li class="nav-item">
-        <a class="nav-link" href="/admin-home/aboutus">
-            <i class="fas fa-fw fa-chart-area"></i>
-            <span>About us</span></a>
-    </li>
-
-    <li class="nav-item">
-        <a class="nav-link" href="/admin-home/our-team">
-            <i class="fas fa-fw fa-chart-area"></i>
-            <span>Our Team</span></a>
-    </li>
-
-    <!-- Nav Item - Tables -->
-    
 
     @auth
         @if(auth()->user()->role === 'master')
@@ -114,12 +120,5 @@
     <div class="text-center d-none d-md-inline">
         <button class="rounded-circle border-0" id="sidebarToggle"></button>
     </div>
-
-    <!-- Sidebar Message -->
-    <!-- <div class="sidebar-card d-none d-lg-flex">
-        <img class="sidebar-card-illustration mb-2" src="{{asset('admin/img/undraw_rocket.svg')}}" alt="...">
-        <p class="text-center mb-2"><strong>SB Admin Pro</strong> is packed with premium features, components, and more!</p>
-        <a class="btn btn-success btn-sm" href="https://startbootstrap.com/theme/sb-admin-pro">Upgrade to Pro!</a>
-    </div> -->
 
 </ul>
