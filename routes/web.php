@@ -9,6 +9,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\LinkController;
+use App\Http\Controllers\FrontController;
 
 
 
@@ -118,3 +119,10 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
 
 // Home Route (keep this at bottom if needed for legacy reasons)
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
+// homePage Route 
+Route::get('/about',[FrontController::class,'about'])->name('about');
+Route::get('/causes',[FrontController::class,'causes'])->name('causes');
+Route::get('/news',[FrontController::class,'news'])->name('news');
+Route::get('/contact',[FrontController::class,'contact'])->name('contact');
+Route::get('/team',[FrontController::class,'team'])->name('team');

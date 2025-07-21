@@ -20,9 +20,9 @@
 						</div>
 						<div class="col-8 text-center">
 							<ul class="js-clone-nav d-none d-lg-inline-block text-start site-menu mx-auto">
-								<li class="active"><a href="index.html">Home</a></li>
+								<li class="active"><a href="{{url('/')}}">Home</a></li>
 								<li class="has-children">
-									<a href="causes.html">Causes</a>
+									<a href="{{route('causes')}}">Causes</a>
 									<ul class="dropdown">
 										<li><a href="#">Menu One</a></li>
 										<li><a href="#">Menu Two</a></li>
@@ -36,9 +36,11 @@
 										</li>
 									</ul>
 								</li>
-								<li><a href="about.html">About</a></li>
-								<li><a href="news.html">News</a></li>
-								<li><a href="contact.html">Contact</a></li>
+								<li><a href="{{route('about')}}">About</a></li>
+								<li><a href="{{route('news')}}">News</a></li>
+								<li><a href="{{route('contact')}}">Contact</a></li>
+								<li><a href="{{route('team')}}">Our team</a></li>
+
 							</ul>
 						</div>
 						<div class="col-2 text-end">
