@@ -165,14 +165,15 @@
                                                 </td>
                                                 
                                                 <!-- Slider Column -->
-                                                <td>
-                                                    <button class="btn btn-sm btn-slider @if($album->slider) active @endif" 
-                                                            onclick="toggleSlider({{ $album->id }}, this)"
-                                                            title="Toggle Slider Status">
-                                                        <i class="fas fa-sliders-h"></i>
+                                                 <td>
+                                                    <a href="{{route('albums.slide',$album->id)}}" 
+                                                       class="btn btn-sm btn-danger"
+                                                       title="View Gallery">
+                                                        <i class="fas fa-images"></i>
                                                         <span class="btn-label">Slider</span>
-                                                    </button>
+                                                    </a>
                                                 </td>
+                                               
                                             </tr>
                                             @endforeach
                                         </tbody>

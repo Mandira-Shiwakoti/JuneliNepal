@@ -328,26 +328,11 @@ public function viewGallery($id)
 }
 
 // In your AlbumController.php
-public function toggleSlider(Album $album)
-{
-    try {
-        // Toggle the slider status
-        $album->update([
-            'slider' => !$album->slider
-        ]);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Status updated successfully',
-            'newStatus' => $album->fresh()->slider
-        ]);
-    } catch (\Exception $e) {
-        \Log::error("Slider toggle failed: " . $e->getMessage());
-        return response()->json([
-            'success' => false,
-            'message' => 'Failed to update status: ' . $e->getMessage()
-        ], 500);
-    }
+public function slide($id){
+     $album = Album::find($id);
+     $album->update(['slider' => 1]);
+     
+     return redirect()->back()->with('success','Album slider activated');
 }
 
 }

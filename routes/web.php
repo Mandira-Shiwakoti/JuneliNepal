@@ -63,7 +63,7 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
         Route::post('/album/show/{album}', [PhotoController::class, 'storePhotos'])->name('albums.photos.store');
         Route::post('/album/{album}/photo/{photo}/delete', [PhotoController::class, 'deletePhotos'])->name('albums.photos.delete');
         Route::post('/album/{album}/photo/{photo}', [PhotoController::class, 'updatePhotos'])->name('albums.photos.update');
-        Route::post('/album/{album}/toggle-slider',[PhotoController::class,'toggleSlider']) ->name('albums.toggle-slider');
+        Route::get('/album/{id}/slide',[PhotoController::class,'slide']) ->name('albums.slide');
         
         // Category Routes
         Route::get('/category-edit/{id}', [PhotoController::class, 'editCategory'])->name('categories.edit');
