@@ -94,8 +94,22 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
     });
 
     // Miscellaneous Admin Routes
+    // this is the route for the aboutus page 
     Route::get('/aboutus', [AdminController::class, 'about']);
+    Route::post('/aboutus/store',[AdminController::class,'aboutStore']);
+    Route::post('/aboutus/update/{id}',[AdminController::class,'aboutUpdate']);
+    Route::post('/aboutus/delete/{id}',[AdminController::class,'aboutDestroy']);
+
+    //  this is the route for the welcome page 
     Route::get('/welcome', [AdminController::class, 'welcome']);
+    Route::post('/welcome/store',[AdminController::class,'welcomeStore']);
+    Route::post('/welcome/update/{id}',[AdminController::class,'welcomeUpdate']);
+    Route::post('/welcome/delete/{id}',[AdminController::class,'welcomeDestroy']);
+
+
+
+
+    // other routes 
     Route::get('/settings/user-settings', [AdminController::class, 'useradd']);
     Route::get('/our-team',[AdminController::class,'TeamPage']);
     Route::post('/our-team/store',[AdminController::class,'Store'])->name('team.store');

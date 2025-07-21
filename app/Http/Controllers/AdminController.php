@@ -8,16 +8,22 @@ use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Team;
 use App\Models\Link;
+use App\Models\About;
+use App\Models\Welcome;
+
+
 
 
 class AdminController extends Controller
 {
     public function welcome(){
-        return view('admin.welcome');
+        $welcomeContents=Welcome::all();
+        return view('admin.welcome',compact('welcomeContents'));
     }
 
     public function about(){
-        return view('admin.aboutus');
+        $aboutContents=About::all();
+        return view('admin.aboutus',compact('aboutContents'));
     }
 
     public function useradd(){
@@ -145,6 +151,168 @@ class AdminController extends Controller
         $links=Link::all();
         return view('admin.link',compact('links'));
     }
+
+    public function aboutStore(Request $request)
+{
+    // Validate the incoming request data
+    $validatedData = $request->validate([
+        'title' => 'required|string|max:255',
+        'description' => 'required|string',
+        'file' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // Assuming your file input is named 'file'
+    ]);
+
+    // Handle file upload
+    if ($request->hasFile('file')) {
+        // Store the image in the 'public/about_images' directory
+        $imagePath = $request->file('file')->store('about_images', 'public');
+        
+        // Create new About entry
+        $about = About::create([
+            'title' => $validatedData['title'],
+            'description' => $validatedData['description'],
+            'image' => $imagePath, // Storing the path to the image
+        ]);
+
+        // Redirect back with success message
+        return redirect()->back()->with('success', 'About content created successfully!');
+    }
+
+    // If no file was uploaded (though validation requires it)
+    return redirect()->back()->with('error', 'Image upload failed!');
+}
+    public function aboutUpdate(Request $request, $id)
+{
+    $request->validate([
+        'title' => 'required|string|max:255',
+        'description' => 'required|string',
+        'file' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+    ]);
+
+    $about = About::findOrFail($id);
+
+    if ($request->hasFile('file')) {
+        // Delete old image if exists
+        if ($about->image) {
+            Storage::disk('public')->delete($about->image);
+        }
+        
+        // Store new image
+        $imagePath = $request->file('file')->store('about_images', 'public');
+        $about->image = $imagePath;
+    }
+
+    $about->title = $request->title;
+    $about->description = $request->description;
+    $about->save();
+
+    return redirect()->back()->with('success', 'About content updated successfully!');
+}
+
+public function aboutDestroy($id)
+{
+    try {
+        // Find the about entry
+        $about = About::findOrFail($id);
+
+        // Delete the associated image if it exists
+        if ($about->image) {
+            $imagePath = 'public/' . $about->image;
+            if (Storage::exists($imagePath)) {
+                Storage::delete($imagePath);
+            }
+        }
+
+        // Delete the database record
+        $about->delete();
+
+        return redirect()->back()->with('success', 'About content deleted successfully!');
+
+    } catch (\Exception $e) {
+        return redirect()->back()->with('error', 'Error deleting about content: ' . $e->getMessage());
+    }
+}
+
+
+// this is the controller function for the welcome page 
+   public function welcomeStore(Request $request)
+{
+    // Validate the incoming request data
+    $validatedData = $request->validate([
+        'title' => 'required|string|max:255',
+        'description' => 'required|string',
+        'file' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // Assuming your file input is named 'file'
+    ]);
+
+    // Handle file upload
+    if ($request->hasFile('file')) {
+        // Store the image in the 'public/about_images' directory
+        $imagePath = $request->file('file')->store('welcome_images', 'public');
+        
+        // Create new About entry
+        $welcome = Welcome::create([
+            'title' => $validatedData['title'],
+            'description' => $validatedData['description'],
+            'image' => $imagePath, // Storing the path to the image
+        ]);
+
+        // Redirect back with success message
+        return redirect()->back()->with('success', 'Welcome content created successfully!');
+    }
+
+    // If no file was uploaded (though validation requires it)
+    return redirect()->back()->with('error', 'Image upload failed!');
+}
+    public function welcomeUpdate(Request $request, $id)
+{
+    $request->validate([
+        'title' => 'required|string|max:255',
+        'description' => 'required|string',
+        'file' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+    ]);
+
+    $welcome = Welcome::findOrFail($id);
+
+    if ($request->hasFile('file')) {
+        // Delete old image if exists
+        if ($welcome->image) {
+            Storage::disk('public')->delete($welcome->image);
+        }
+        
+        // Store new image
+        $imagePath = $request->file('file')->store('welcome_images', 'public');
+        $welcome->image = $imagePath;
+    }
+
+    $welcome->title = $request->title;
+    $welcome->description = $request->description;
+    $welcome->save();
+
+    return redirect()->back()->with('success', 'Welcome content updated successfully!');
+}
+
+public function welcomeDestroy($id)
+{
+    try {
+        // Find the about entry
+        $welcome = Welcome::findOrFail($id);
+
+        // Delete the associated image if it exists
+        if ($welcome->image) {
+            $imagePath = 'public/' . $welcome->image;
+            if (Storage::exists($imagePath)) {
+                Storage::delete($imagePath);
+            }
+        }
+
+        // Delete the database record
+        $welcome->delete();
+
+        return redirect()->back()->with('success', 'Welcome content deleted successfully!');
+
+    } catch (\Exception $e) {
+        return redirect()->back()->with('error', 'Error deleting welcome content: ' . $e->getMessage());
+    }
+}
 
 }
 
