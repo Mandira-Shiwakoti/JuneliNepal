@@ -157,7 +157,7 @@ class AdminController extends Controller
     // Validate the incoming request data
     $validatedData = $request->validate([
         'title' => 'required|string|max:255',
-        'description' => 'required|string',
+        'description' =>'required|string|max:65535',
         'file' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // Assuming your file input is named 'file'
     ]);
 
@@ -184,7 +184,7 @@ class AdminController extends Controller
 {
     $request->validate([
         'title' => 'required|string|max:255',
-        'description' => 'required|string',
+        'description' => 'required|string|max:65535',
         'file' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
     ]);
 
@@ -239,7 +239,7 @@ public function aboutDestroy($id)
     // Validate the incoming request data
     $validatedData = $request->validate([
         'title' => 'required|string|max:255',
-        'description' => 'required|string',
+        'description' =>'required|string|max:65535',
         'file' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048', // Assuming your file input is named 'file'
     ]);
 
@@ -266,7 +266,7 @@ public function aboutDestroy($id)
 {
     $request->validate([
         'title' => 'required|string|max:255',
-        'description' => 'required|string',
+        'description' => 'required|string|max:65535',
         'file' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
     ]);
 
