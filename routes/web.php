@@ -79,9 +79,9 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
     // Post Routes
     Route::get('/post', [PostController::class, 'viewPost'])->name('admin.post');
     Route::post('/store', [PostController::class, 'storePost'])->name('posts.store');
-    Route::get('/post/{post}/edit', [PostController::class, 'edit'])->name('posts.edit');
-    Route::put('/post/{post}', [PostController::class, 'update'])->name('posts.update');
-    Route::delete('/post/{post}', [PostController::class, 'destroy'])->name('posts.destroy');
+    Route::get('/post/{id}/edit', [PostController::class, 'edit'])->name('posts.edit');
+    Route::put('/post/{id}', [PostController::class, 'update'])->name('posts.update');
+    Route::post('/post/{id}', [PostController::class, 'destroy'])->name('posts.destroy');
 
     // Video Gallery Routes
     Route::prefix('/video-gallery')->group(function () {

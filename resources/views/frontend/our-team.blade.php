@@ -4,6 +4,11 @@
 * Tempalte URI: https://untree.co/
 * License: https://creativecommons.org/licenses/by/3.0/
 */ -->
+@php 
+  $teams=\App\Models\Team::all();
+@endphp
+
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -36,13 +41,13 @@
 
 			<div class="features-slider-wrap" data-aos="fade-up" data-aos-delay="100">
 				<div class="features-slider" id="features-slider">
-
+                  @foreach($teams as $team)
 					<div class="item">
 
 						<div class="feature bg-color-1">
-							<img src="{{asset('assets/images/person_1.jpg')}}" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
+							<img src="{{asset('storage/' . $team->image)}}" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
 
-							<h3 class="mb-0">James Scott</h3>
+							<h3 class="mb-0">{{$team->name}}</h3>
 							<span class="text-black-50 mb-3 d-block">CEO, Co-Founder</span>
 							<p class="text-black-50">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
 
@@ -50,77 +55,9 @@
 						</div>
 
 					</div>
+					@endforeach
 
-					<div class="item">
-
-						<div class="feature bg-color-2">
-							<img src="{{asset('assets/images/person_2.jpg')}}" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
-
-							<h3 class="mb-0">Hannah White</h3>
-							<span class="text-black-50 mb-3 d-block">CEO, Co-Founder</span>
-							<p class="text-black-50">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
-
-							<a href="#" class="more d-block">Learn More</a>
-						</div>
-
-					</div>
-
-					<div class="item">
-
-						<div class="feature bg-color-3">
-							<img src="{{asset('assets/images/person_3.jpg')}}" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
-
-							<h3 class="mb-0">Amy Perez</h3>
-							<span class="text-black-50 mb-3 d-block">CEO, Co-Founder</span>
-							<p class="text-black-50">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
-
-							<a href="#" class="more d-block">Learn More</a>
-						</div>
-
-					</div>
-
-					<div class="item">
-
-						<div class="feature bg-color-4">
-							<img src="{{asset('assets/images/person_4.jpg')}}" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
-
-							<h3 class="mb-0">Brian Nance</h3>
-							<span class="text-black-50 mb-3 d-block">CEO, Co-Founder</span>
-							<p class="text-black-50">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
-
-							<a href="#" class="more d-block">Learn More</a>
-						</div>
-
-					</div>
-
-					<div class="item">
-
-						<div class="feature bg-color-5">
-							<img src="{{asset('assets/images/person_2.jpg')}}" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
-
-							<h3 class="mb-0">Stephanie Kenney</h3>
-							<span class="text-black-50 mb-3 d-block">CEO, Co-Founder</span>
-							<p class="text-black-50">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
-
-							<a href="#" class="more d-block">Learn More</a>
-						</div>
-
-					</div>
-
-					<div class="item">
-
-						<div class="feature bg-color-6">
-							<img src="{{asset('assets/images/person_3.jpg')}}" alt="Image" class="img-fluid w-50 rounded-circle mb-4">
-
-							<h3 class="mb-0">Amy Perez</h3>
-							<span class="text-black-50 mb-3 d-block">CEO, Co-Founder</span>
-							<p class="text-black-50">Far far away, behind the word mountains, far from the countries Vokalia and Consonantia, there live the blind texts.</p>
-
-							<a href="#" class="more d-block">Learn More</a>
-						</div>
-
-					</div>
-
+					
 				</div>
 			</div>
 		</div>

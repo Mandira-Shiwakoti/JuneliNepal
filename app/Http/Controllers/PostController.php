@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
+
 use App\Models\Post;
 use App\Models\Category;
 use Illuminate\Support\Str;
@@ -31,7 +33,7 @@ public function storePost(Request $request)
         'description' => 'required|string',
         'category_id' => 'nullable|integer',
         'new_category' => 'nullable|string|max:255',
-        'file' => 'required|file|max:10240',
+        'file' => 'required|file|max:10240,',
         'date' => 'required|date',
         'is_draft' => 'nullable|boolean',
     ]);
@@ -109,24 +111,27 @@ public function storePost(Request $request)
 }
 
 // Edit method
-public function edit(Post $post)
+public function edit($id)
 {
+    $post=Post::find($id);
     $categories = Category::all();
     return view('admin.editpost', compact('post', 'categories'));
 }
 
 // Update method
-public function update(Request $request, Post $post)
+public function update(Request $request,$id)
 {
     $validated = $request->validate([
         'title' => 'required|string|max:255',
         'description' => 'required|string',
         'category_id' => 'nullable|integer',
         'new_category' => 'nullable|string|max:255',
-        'file' => 'nullable|file|max:10240',
+        'file' => 'nullable|file|max:10240|dimensions:min_width=1000,min_height=667',
         'date' => 'required|date',
         'is_draft' => 'nullable|boolean',
     ]);
+
+    $post=Post::find($id);
 
     try {
         // Handle category
@@ -169,8 +174,9 @@ public function update(Request $request, Post $post)
 }
 
 // Delete method
-public function destroy(Post $post)
+public function destroy($id)
 {
+    $post = Post::find($id);
     try {
         // Delete associated file
         if ($post->file_path) {

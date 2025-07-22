@@ -200,12 +200,16 @@
                                                 @endif
                                             </td>
                                             <td>
-                                                <button class="btn btn-sm btn-warning edit-post" data-id="{{ $item->id }}">
+                                                <a href="{{route('posts.edit',$item->id)}}">
+                                                    <button class="btn btn-sm btn-warning" data-id="{{ $item->id }}">
                                                     <i class="fas fa-edit"></i> Edit
                                                 </button>
-                                                <button class="btn btn-sm btn-danger delete-post" data-id="{{ $item->id }}">
+                                                </a>
+                                                <a href="{{route('posts.destroy',$item->id)}}">
+                                                    <button class="btn btn-sm btn-danger" data-id="{{ $item->id }}">
                                                     <i class="fas fa-trash"></i> Delete
                                                 </button>
+                                                </a>
                                             </td>
                                         </tr>
                                         @endforeach
@@ -258,7 +262,7 @@
             if(confirm('Are you sure you want to delete this post?')) {
                 const postId = $(this).data('id');
                 $.ajax({
-                    url: `/post/${postId}`,
+                    url: `admin-home/post/${postId}/delete`,
                     type: 'DELETE',
                     data: {
                         _token: '{{ csrf_token() }}'
@@ -277,7 +281,7 @@
         $('.edit-post').click(function(e) {
             e.preventDefault();
             const postId = $(this).data('id');
-            $.get(`/post/${postId}/edit`, function(data) {
+            $.get(`admin-home/post/${postId}/edit`, function(data) {
                 $('#editPostFormContainer').html(data);
                 $('#editPostSection').show();
                 $('#addPostSection').hide();
