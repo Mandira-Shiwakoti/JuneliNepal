@@ -72,7 +72,7 @@ class PhotoController extends Controller
         return view('admin.editalbum',compact('album'));
     }
 
-   public function update(Request $request, Photo $photo)
+   public function update(Request $request,$id)
 {
     $validated = $request->validate([
         'title' => 'required|string|max:255',
@@ -80,6 +80,7 @@ class PhotoController extends Controller
         'date' => 'required|date',
         'photo' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
     ]);
+    $photo=Album::find($id);
 
     // Handle image update if new file is uploaded
     if ($request->hasFile('photo')) {
@@ -87,7 +88,7 @@ class PhotoController extends Controller
         Storage::disk('public')->delete($photo->image);
         
         // Store new image
-        $path = $request->file('photo')->store('photos', 'public');
+        $path = $request->file('photo')->store('albums', 'public');
         $validated['image'] = $path;
     }
 
@@ -286,6 +287,7 @@ public function updateCategory(Request $request, $id)
     // Validate incoming data
     $request->validate([
         'title' => 'required|string|max:255',
+        
        
     ]);
 
