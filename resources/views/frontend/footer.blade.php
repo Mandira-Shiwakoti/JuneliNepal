@@ -1,3 +1,7 @@
+	@php
+      $links=\App\Models\Link::all();
+    @endphp
+	
 	<div class="site-footer">
 		<div class="container">
 
@@ -53,12 +57,21 @@
 
 						<h3>Connect</h3>
 						<ul class="list-unstyled social">
-							<li><a href="#"><span class="icon-instagram"></span></a></li>
-							<li><a href="#"><span class="icon-twitter"></span></a></li>
-							<li><a href="#"><span class="icon-facebook"></span></a></li>
-							<li><a href="#"><span class="icon-linkedin"></span></a></li>
-							<li><a href="#"><span class="icon-pinterest"></span></a></li>
-							<li><a href="#"><span class="icon-dribbble"></span></a></li>
+							@foreach($links as $link)	
+							    @if($link->title==='Instagram')
+								<li><a href="{{$link->link}}"><span class="fab fa-instagram me-2"></span></a></li>
+								@elseif($link->title==='dribble')
+								<li><a href="{{$link->link}}"><span class="fab fa-dribbble"></span></a></li>
+								@elseif($link->title==='Facebook')
+								<li><a href="{{$link->link}}"><span class="fab fa-facebook-f"></span></a></li>
+								@elseif($link->title==='linked In')
+								<li><a href="{{$link->link}}"><span class="fab fa-linkedin-in"></span></a></li>
+								@elseif($link->title==='Pinterest')
+								<li><a href="{{$link->link}}"><span class="fab fa-pinterest-p"></span></a></li>
+								@elseif($link->title==='twitter')
+								<li><a href="{{$link->link}}"><span class="fab fa-twitter"></span></a></li>
+								@endif
+						@endforeach
 						</ul>
 
 					</div> <!-- /.widget -->

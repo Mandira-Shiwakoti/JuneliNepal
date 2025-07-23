@@ -13,7 +13,7 @@
 <html lang="en">
 <head>
 
-   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   
 	<!-- Required meta tags -->
 	@include('frontend.html_header')
 
@@ -112,7 +112,7 @@
 								@elseif($link->title==='twitter')
 								<li><a href="{{$link->link}}"><span class="fab fa-twitter"></span></a></li>
 								@endif
-								@endforeach
+						@endforeach
 							</ul>
 						</div>
 						<div class="col-6 col-lg-6 mb-4">
