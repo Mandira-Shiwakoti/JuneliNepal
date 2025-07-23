@@ -4,6 +4,10 @@
 * Tempalte URI: https://untree.co/
 * License: https://creativecommons.org/licenses/by/3.0/
 */ -->
+
+@php
+  $about=\App\Models\About::latest()->first();
+@endphp
 <!doctype html>
 <html lang="en">
 <head>
@@ -15,7 +19,7 @@
 <body>
     @include('frontend.navbar')
 
-	<div class="hero overlay" style="background-image: url('/assets/images/img_v_8-min.jpg')">
+	<div class="hero overlay" style="background-image: url({{asset('storage/'. $about->image)}})">
 		<div class="container">
 			<div class="row align-items-center justify-content-center">
 				<div class="col-lg-6 text-center">

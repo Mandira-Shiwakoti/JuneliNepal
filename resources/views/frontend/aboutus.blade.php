@@ -1,18 +1,25 @@
+@php 
+  $abouts=\App\Models\About::all();
+@endphp
+
+
 <div class="section">
 		<div class="container">
 			<div class="row mb-5 align-items-center justify-content-between">
+				@foreach($abouts as $about)
 				<div class="col-lg-5" data-aos="fade-up" data-aos-delay="0">
 					<span class="subheading mb-3">Who we are</span>
-					<h2 class="heading">About Us</h2>
-					<p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ducimus sint quae cumque vitae sed aliquid, voluptatibus, doloremque?</p>
+					<h2 class="heading">{{$about->title}}</h2>
+					<p>{{$about->description}}</p>
 				</div>
 
 				<div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
 					<blockquote>
-						Lorem ipsum dolor sit amet consectetur, adipisicing, elit. Quos deserunt quod, dolores obcaecati. Magni nesciunt architecto, ullam laborum, illum fugit.
+						{{$about->description}}
 					</blockquote>
 				</div>
 			</div>
+			@endforeach
 			<div class="row justify-content-between">
 				<div class="col-lg-5 pe-lg-5" data-aos="fade-up" data-aos-delay="200">
 

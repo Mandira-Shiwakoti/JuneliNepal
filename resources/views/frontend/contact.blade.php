@@ -4,28 +4,42 @@
 * Tempalte URI: https://untree.co/
 * License: https://creativecommons.org/licenses/by/3.0/
 */ -->
+
+@php
+  $photos=\App\Models\Album::all();
+  $links=\App\Models\Link::all();
+@endphp
 <!doctype html>
 <html lang="en">
 <head>
+
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 	<!-- Required meta tags -->
 	@include('frontend.html_header')
+
+
+	</style>
 
 	<title>Volunteer &mdash; Free Bootstrap 5 Website Template by Untree.co</title>
 </head>
 <body>
 @include('frontend.navbar')
-
-	<div class="hero overlay" style="background-image: url('/assets/images/img_v_5-min.jpg')">
+    @foreach($photos as $photo)
+	  @if($photo->title==='Contact Us')
+	<div class="hero overlay" style="background-image: url({{asset('storage/'. $photo->image)}})">
 		<div class="container">
 			<div class="row align-items-center justify-content-center">
+				
 				<div class="col-lg-6 text-center">
-					<h1 class="heading text-white mb-2" data-aos="fade-up">Contact Us</h1>
-					<p data-aos="fade-up" class=" mb-5 text-white lead text-white-50">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Illum minima dignissimos hic mollitia eius et quam ducimus maiores eos magni.</p>
+					<h1 class="heading text-white mb-2" data-aos="fade-up">{{$photo->title}}</h1>
+					<p data-aos="fade-up" class=" mb-5 text-white lead text-white-50">{{$photo->description}}</p>
 					<p data-aos="fade-up"  data-aos-delay="100">
 						<a href="#" class="btn btn-primary me-4">Donate Now</a> 
 					</p>		
 					
 				</div>
+				@endif
+				@endforeach
 
 				
 			</div>
@@ -79,24 +93,39 @@
 								+1 492 5991 203
 							</p>
 						</div>
-
+                       
 						<div class="col-6 col-lg-6 mb-4">
 							<h3 class="h6 fw-bold text-secondary">Follow</h3>
+							
 							<ul class="list-unstyled social-custom">
-								<li><a href="#"><span class="icon-instagram"></span></a></li>
-								<li><a href="#"><span class="icon-twitter"></span></a></li>
-								<li><a href="#"><span class="icon-facebook"></span></a></li>
-								<li><a href="#"><span class="icon-linkedin"></span></a></li>
-								<li><a href="#"><span class="icon-pinterest"></span></a></li>
-								<li><a href="#"><span class="icon-dribbble"></span></a></li>
+						@foreach($links as $link)	
+							    @if($link->title==='Instagram')
+								<li><a href="{{$link->link}}"><span class="fab fa-instagram me-2"></span></a></li>
+								@elseif($link->title==='dribble')
+								<li><a href="{{$link->link}}"><span class="fab fa-dribbble"></span></a></li>
+								@elseif($link->title==='Facebook')
+								<li><a href="{{$link->link}}"><span class="fab fa-facebook-f"></span></a></li>
+								@elseif($link->title==='linked In')
+								<li><a href="{{$link->link}}"><span class="fab fa-linkedin-in"></span></a></li>
+								@elseif($link->title==='Pinterest')
+								<li><a href="{{$link->link}}"><span class="fab fa-pinterest-p"></span></a></li>
+								@elseif($link->title==='twitter')
+								<li><a href="{{$link->link}}"><span class="fab fa-twitter"></span></a></li>
+								@endif
+								@endforeach
 							</ul>
 						</div>
 						<div class="col-6 col-lg-6 mb-4">
-							<h3 class="h6 fw-bold text-secondary">Email</h3>
+							@foreach($links as $link)
+							@if($link->title==='email')
+							<h3 class="h6 fw-bold text-secondary">{{$link->title}}</h3>
+							
 							<p>
-								<a href="#">info@mydomain.com</a>
+								<a href="{{$link->link}}">{{$link->link}}</a>
 							</p>
 						</div>
+						@endif
+						@endforeach
 
 					</div>
 				</div>
