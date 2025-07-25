@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
 use App\Models\Category;
 use App\Models\Team;
@@ -313,6 +314,20 @@ public function welcomeDestroy($id)
         return redirect()->back()->with('error', 'Error deleting welcome content: ' . $e->getMessage());
     }
 }
+
+public function send(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|max:255',
+            'email' => 'required|email',
+            'message' => 'required',
+        ]);
+        
+        // Send email
+        Mail::to('your-email@example.com')->send(new ContactFormMail($validated));
+        
+        return redirect()->back()->with('success', 'Thank you for your message!');
+    }
 
 }
 

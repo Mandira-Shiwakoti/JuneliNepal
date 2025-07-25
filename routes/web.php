@@ -99,6 +99,7 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
     Route::post('/aboutus/store',[AdminController::class,'aboutStore']);
     Route::post('/aboutus/update/{id}',[AdminController::class,'aboutUpdate']);
     Route::post('/aboutus/delete/{id}',[AdminController::class,'aboutDestroy']);
+    
 
     //  this is the route for the welcome page 
     Route::get('/welcome', [AdminController::class, 'welcome']);
