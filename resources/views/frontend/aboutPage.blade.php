@@ -97,7 +97,7 @@
 	<div class="section bg-light">
 		<div class="container">
 			<div class="row">
-			@foreach($abouts as $about)
+			
 			    @if($about->title==="Our Vision")
 				<div class="col-lg-6" data-aos="fade-up">
 					<div class="vision">
@@ -114,7 +114,10 @@
 						<p><a href="#" class="link-underline">Learn More</a></p>
 					</div>
 				</div>
-			</div>		
+			</div>
+			
+			@endif
+			
 		</div>		
 	</div>
 
