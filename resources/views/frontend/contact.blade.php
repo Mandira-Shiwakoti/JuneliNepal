@@ -24,6 +24,26 @@
 </head>
 <body>
 @include('frontend.navbar')
+@if(session('success'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert" id="success-alert">
+        {{ session('success') }}
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="dismissAlert()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+
+    <script>
+        function dismissAlert() {
+            const alert = document.getElementById('success-alert');
+            alert.remove();
+            
+            // Optional: Remove the success message from session storage
+            @php
+                session()->forget('success');
+            @endphp
+        }
+    </script>
+@endif
     @foreach($photos as $photo)
 	  @if($photo->title==='Contact Us')
 	<div class="hero overlay" style="background-image: url({{asset('storage/'. $photo->image)}})">
@@ -55,23 +75,23 @@
 				</div>
 			</div>
 
-			<form action="" class="row justify-content-between">
-
+			<form action="{{route('contact.send')}}" class="row justify-content-between">
+                @csrf
 				<div class="col-md-6 col-lg-6" data-aos="fade-up" data-aos-delay="100">
 					<div class="row">
 
 						<div class="mb-3 col-lg-6">
 							<label for="name" class="ps-3 fw-bold mb-2">Name</label>
-							<input type="text" class="form-control" id="name">
+							<input type="text" class="form-control" id="name" id="name" name="name" placeholder="Your Name">
 						</div>
 						<div class="mb-3 col-lg-6">
 							<label for="email" class="ps-3 fw-bold mb-2">Email</label>
-							<input type="email" class="form-control" id="email">
+							<input type="email" class="form-control" id="email" name="email">
 						</div>
 
 						<div class="mb-3 col-lg-12">
 							<label for="message" class="ps-3 fw-bold mb-2">Message</label>
-							<textarea name="" id="message" class="form-control" cols="30" rows="10"></textarea>
+							<textarea name="" id="message" class="form-control" cols="30" rows="10" name="messsage"></textarea>
 						</div>	
 
 						<div class="col-lg-6">

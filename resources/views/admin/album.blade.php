@@ -61,7 +61,7 @@
     <title>Album Management</title>
 </head>
 <body>
-     @if(session('success'))
+@if(session('success'))
     <div class="alert alert-success alert-dismissible fade show" role="alert" id="success-alert">
         {{ session('success') }}
         <button type="button" class="close" data-dismiss="alert" aria-label="Close" onclick="dismissAlert()">

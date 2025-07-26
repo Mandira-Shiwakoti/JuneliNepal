@@ -10,6 +10,8 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\SiteController;
 use App\Http\Controllers\LinkController;
 use App\Http\Controllers\FrontController;
+use App\Http\Controllers\ContactController;
+
 
 
 
@@ -100,6 +102,7 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
     Route::post('/aboutus/update/{id}',[AdminController::class,'aboutUpdate']);
     Route::post('/aboutus/delete/{id}',[AdminController::class,'aboutDestroy']);
     
+    Route::get('/contact', [ContactController::class, 'send'])->name('contact.send');
 
     //  this is the route for the welcome page 
     Route::get('/welcome', [AdminController::class, 'welcome']);
