@@ -170,7 +170,7 @@
                                                        class="btn btn-sm btn-danger"
                                                        title="View Gallery">
                                                         <i class="fas fa-images"></i>
-                                                        <span class="btn-label">Slider</span>
+                                                        <span class="btn-label">Highlight</span>
                                                     </a>
                                                 </td>
                                                
