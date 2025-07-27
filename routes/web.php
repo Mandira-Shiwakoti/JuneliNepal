@@ -102,7 +102,7 @@ Route::prefix('/admin-home')->middleware(['auth', 'admin'])->group(function () {
     Route::post('/aboutus/update/{id}',[AdminController::class,'aboutUpdate']);
     Route::post('/aboutus/delete/{id}',[AdminController::class,'aboutDestroy']);
     
-    Route::get('/contact', [ContactController::class, 'send'])->name('contact.send');
+   
 
     //  this is the route for the welcome page 
     Route::get('/welcome', [AdminController::class, 'welcome']);
@@ -144,3 +144,14 @@ Route::get('/causes',[FrontController::class,'causes'])->name('causes');
 Route::get('/news',[FrontController::class,'news'])->name('news');
 Route::get('/contact',[FrontController::class,'contact'])->name('contact');
 Route::get('/team',[FrontController::class,'team'])->name('team');
+Route::get('/contact-email', [ContactController::class, 'send'])->name('contact.send');
+// Route::get('/test-email', function() {
+//     try {
+//         Mail::raw('Test email from the route', function($message) {
+//             $message->to('mandeerashiwakoti455@gmail.com')->subject('Test');
+//         });
+//         return 'Email sent successfully';
+//     } catch (\Exception $e) {
+//         return 'Error: '.$e->getMessage();
+//     }
+// })->name('contact.send');

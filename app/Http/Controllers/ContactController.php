@@ -12,6 +12,7 @@ class ContactController extends Controller
     public function send(ContactFormRequest $request)
 {
     $site = Site::first();
+   
     
     if (!$site || !$site->email) {
         return back()->with('error', 'No recipient email configured');

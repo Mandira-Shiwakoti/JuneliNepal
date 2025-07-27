@@ -1,10 +1,4 @@
-@component('mail::message')
-# New Contact Form Submission
-
-**Name:** {{ $name }}  
-**Email:** {{ $email }}  
-
-**Message:**  
-{{ $message }}
-
-@endcomponent
+<h1>New Contact Form Submission</h1>
+<p><strong>Name:</strong> {{ $name }}</p>
+<p><strong>Email:</strong> {{ $email }}</p>
+<p><strong>Message:</strong> {{ $message }}</p>
