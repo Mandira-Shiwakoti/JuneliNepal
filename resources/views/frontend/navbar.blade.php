@@ -21,20 +21,9 @@
 						<div class="col-8 text-center">
 							<ul class="js-clone-nav d-none d-lg-inline-block text-start site-menu mx-auto">
 								<li class="active"><a href="{{url('/')}}">Home</a></li>
-								<li class="has-children">
+								<li>
 									<a href="{{route('causes')}}">Causes</a>
-									<ul class="dropdown">
-										<li><a href="#">Menu One</a></li>
-										<li><a href="#">Menu Two</a></li>
-										<li class="has-children">
-											<a href="#">Dropdown</a>
-											<ul class="dropdown">
-												<li><a href="#">Sub Menu One</a></li>
-												<li><a href="#">Sub Menu Two</a></li>
-												<li><a href="#">Sub Menu Three</a></li>
-											</ul>
-										</li>
-									</ul>
+									
 								</li>
 								<li><a href="{{route('about')}}">About</a></li>
 								<li><a href="{{route('news')}}">News</a></li>

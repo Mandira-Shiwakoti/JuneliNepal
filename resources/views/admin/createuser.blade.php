@@ -105,9 +105,7 @@
                                         <select class="form-control @error('role') is-invalid @enderror" 
                                                 id="role" name="role" required>
                                             <option value="">Select Role</option>
-                                            <option value="user" {{ old('role') == 'user' ? 'selected' : '' }}>User</option>
                                             <option value="admin" {{ old('role') == 'admin' ? 'selected' : '' }}>Admin</option>
-                                            <option value="editor" {{ old('role') == 'editor' ? 'selected' : '' }}>Editor</option>
                                         </select>
                                         @error('role')
                                             <span class="invalid-feedback" role="alert">

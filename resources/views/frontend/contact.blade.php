@@ -91,7 +91,7 @@
 
 						<div class="mb-3 col-lg-12">
 							<label for="message" class="ps-3 fw-bold mb-2">Message</label>
-							<textarea name="" id="message" class="form-control" cols="30" rows="10" name="messsage"></textarea>
+							<textarea name="message" id="message" class="form-control" cols="30" rows="10" name="messsage"></textarea>
 						</div>	
 
 						<div class="col-lg-6">
